@@ -1,9 +1,71 @@
 # Precision vs. Structure
 
+## Phase 3
+
+**Compression and incremental indexing passed.** Review the [results and limitations](PHASE3_RESULTS.md),
+[46-row storage table](PHASE3_STORAGE.csv) and [implementation milestones](IMPLEMENTATION_PLAN.md#milestones).
+Phase 4 awaits approval. No new packages or downloads are required in this workspace.
+
+### Check existing indexes
+
+The Phase 2 artifacts and comparison reports must remain available. From the project root, run
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4 .venv-cpu/bin/python -B -m unittest discover -s tests -v
+.venv-gpu/bin/python -B -m compression recheck 1798286370415812874 --device cuda
+```
+
+Use `--device cpu` for a CPU replay. The example run ID belongs to this laptop.
+Each replay writes a new JSON report and checks the two fixed queries per candidate
+store against the original compressed rankings. To query a saved index directly
+with the first ArxivQA query, use the existing CPU environment from the project root.
+
+```python
+from baseline.data import BASE, ROOT
+from baseline.encode import stores
+from compression.index import Index
+from compression.retrieve import search
+
+_, _, queries, _ = stores(BASE / "arxivqa", False, "cuda")
+query_id, matrix = next(queries.read())
+index = Index(ROOT / "artifacts/phase3/1798286370415812874/arxivqa/pages/int8")
+view = index.snapshot()
+print(view.version, query_id, search(view, matrix, device="cpu"))
+```
+
+Here `"cuda"` identifies the original FP16 encoder store. Reading it works on CPU.
+Use `flickr30k/pages` for image candidates and `flickr30k/queries` for caption candidates.
+
+### Reproduce Phase 3
+
+Start with completed Phase 2 runs below. Allow 2 GiB free disk for each new build.
+Run one command at a time, with GPU access for the live insertion tests.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 .venv-cpu/bin/python -B -m compression build
+.venv-gpu/bin/python -B -m compression insert-check --track document
+.venv-gpu/bin/python -B -m compression insert-check --track image
+```
+
+The build prints a new `results/phase3/storage-<run>.json` path and writes its CSV
+alongside it. Use that run number for `recheck`. Indexes live in
+`artifacts/phase3/<run>/<dataset>/<pages-or-queries>/<method>/`. Each new run
+has its own directory. Saved-evidence tests skip when their inputs are absent.
+
+For custom insertions, create a **separate** writable index using
+`Index.create(new_path, index.codec, index.track, index.config["source"])`.
+Supply an unused directory and retain the original measured indexes for comparison.
+Use `append([(numeric_id_string, fp16_matrix)])` for precomputed rows or
+`LiveEncoder(track).insert(writable_index, numeric_id_string, value)` from
+[compression.ingest](compression/ingest.py) with a PIL page, photo or gallery caption.
+The live encoder uses cached CUDA weights. IDs are canonical nonnegative decimal
+strings of at most 128 digits. A commit holds up to eight pages or 64 pooled items.
+Take a fresh snapshot after insertion to see new items. Older snapshots stay fixed.
+
 ## Phase 2 · Exact retrieval
 
 **Validated on the RTX 2050 and CPU.** See the [measured results](PHASE2_RESULTS.md)
-and [implementation plan](IMPLEMENTATION_PLAN.md#validation-sequence). Phase 3 awaits review.
+and [implementation plan](IMPLEMENTATION_PLAN.md#validation-sequence).
 The laptop already has the models, datasets, Python environments and stored vectors.
 
 ### Repeat the validation offline

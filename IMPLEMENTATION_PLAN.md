@@ -8,13 +8,13 @@
 - [x] Research direction, preliminary literature review and supervisor briefing.
 - [x] Phase 1 — Hardware and model feasibility on the RTX 2050 (F1).
 - [x] Phase 2 — Uncompressed retrieval baseline.
-- [ ] Phase 3 — Compression and incremental index.
+- [x] Phase 3 — Compression and incremental index.
 - [ ] Phase 4 — Experiments E1–E5.
 - [ ] Phase 5 — Analysis.
 - [ ] Phase 6 — Working application.
 - [ ] Phase 7 — Manuscript and artifact.
 
-Phase 2 passed on 26 December 2026. See the [measured results](PHASE2_RESULTS.md) and [reproduction commands](README.md#repeat-the-validation-offline). Work has stopped for owner review. Phase 3 requires explicit approval. The project owner manages Git and GitHub.
+Phase 2 passed on 26 December 2026. See the [measured results](PHASE2_RESULTS.md) and [reproduction commands](README.md#repeat-the-validation-offline). Phase 3 passed on 26 December 2026. See the [compression results](PHASE3_RESULTS.md) and [storage measurements](PHASE3_STORAGE.csv). The owner approved Phase 4. Phase 5 requires a separate review. The project owner manages Git and GitHub.
 
 ## Phase 1 — Validate models and hardware
 
@@ -82,21 +82,31 @@ All 22 tests passed under both Python environments on CPU, including all 144 pil
 - [x] Verify separate pooled SigLIP retrieval in both directions.
 - [x] Compare CPU and CUDA FP32 scores on identical embeddings for every split. All ordered top tens and aggregate metrics matched.
 
-The document inputs were already rendered. Local PDF ingestion belongs to the application work. Optional ViDoRe v2 validation is deferred. The single-pass timings cover the initial baseline only. Repeated latency experiments remain in Phase 4. Phase 3 has not started.
+The document inputs were already rendered. Local PDF ingestion belongs to the application work. Optional ViDoRe v2 validation is deferred. The single-pass timings cover the initial baseline only. Repeated latency experiments remain in Phase 4. Phase 3 uses these saved vectors as its only benchmark input.
 
 ## Phase 3 — Compression and incremental index
 
 **Objective:** Create memory-saving stored representations that can actually be searched.
 
-1. Implement FP16 baseline, symmetric INT8 with scales and packed sign binary format, including bounded dequantization/reconstruction.
-2. Implement seeded random pruning and one stronger query-agnostic selection method.
-3. Implement simple pooling and similarity-based merging on the document track.
-4. Produce compression variants from the same canonical stored embeddings; measure payload plus overhead. Match memory budgets wherever possible.
-5. Implement append-only/chunked insertions with committed versioning and stable IDs.
-6. Test correctness, degenerate inputs, quantization packing/unpacking, ordering, ties, padding, and concurrent reads/inserts.
+### Milestones
+
+- [x] **3A — Freeze B0.** Verified all eight FP16 stores and saved checksums of 587 Phase 2 files. The host had 21 GiB free disk and 4.3 GiB available RAM. Allow 2 GiB of new disk for all variants. Use bounded CPU builds with one page at a time and separate Phase 3 output paths.
+- [x] **3B — Quantization.** Three independent codec tests passed. INT8 uses one FP32 scale per row. Packed little-endian signs reconstruct to unit length. Checked exact bytes, rounding bounds, tail padding, zero rows and nonfinite inputs.
+- [x] **3C — Pruning.** Three selection tests passed. Per-ID PCG64 sampling and cosine farthest-first traversal preserve original ordering. All methods retain the ceiling of the target count per page.
+- [x] **3D — Pooling and merging.** Three reduction tests passed. Contiguous groups and cosine assignment to spaced anchors use normalized sums, deterministic ties and a representative fallback on cancellation.
+- [x] **3E — Incremental search.** Six index tests passed, including competing writers and interrupted publication. The RTX 2050 encoded fresh fixtures in separate document and image processes. The new item ranked first in all 21 three-candidate checks while previous snapshots remained unchanged.
+- [x] **3F — Measure and verify.** Built 46 full compressed indexes from the same five candidate stores. Verified candidate IDs, storage accounting, sample rankings and original checksums. See [Phase 3 results](PHASE3_RESULTS.md).
+
+All query vectors stay uncompressed. Flickr30k uses separate image and caption candidate stores for the two directions. Full quality, capacity, latency, ingestion and contention experiments remain in Phase 4.
 
 **Deliverables:** compressor and index adapters, format metadata, unit tests, actual compression-ratio table.  
 **Gate:** every supported variant returns ranked results and a new indexed item becomes searchable; no full-index decompression or avoidable full-index copies.
+
+### Phase 3 validation decision
+
+**Passed.** All 92 compressed sample searches matched across CPU and CUDA, with independent FP64 score checks. Tests of all 21 live insertion cases passed. All 53 tests passed in each existing environment, with no skips. Checksums of all 587 preserved Phase 2 files matched.
+
+The document indexes measured 1.939× for INT8 and 15.966–15.977× for packed binary. Structural variants at each retention level differed by at most three bytes. Their measured ratios were 1.998–1.999×, 3.984–3.992× and 7.958–7.972×. The two image-track candidate stores measured 1.976–1.982× for INT8 and 13.294–13.867× for binary. These ratios describe file bytes. Phase 4 reuses the verified indexes.
 
 ## Phase 4 — Main research experiments
 
@@ -114,6 +124,15 @@ Start with a small E5 proof of concept before full E1–E4 runs, so index concur
 
 **Deliverables:** configuration files, raw JSONL/CSV, run metadata, failure logs and reproducible plotting scripts.  
 **Gate:** every reported number traces to an actual run with matched settings; repeatability and negative outcomes are documented; no invented accuracy or speed claims.
+
+### Phase 4 milestones
+
+- [ ] **4A** Run a small E5 pilot with real encoding, snapshot checks and logged queue delays before scaling.
+- [ ] **4B** Evaluate full E1 rankings for every variant against B0.
+- [ ] **4C** Measure E2 storage, resident and streamed capacity, RSS and GPU memory.
+- [ ] **4D** Run repeated E3 latency measurements with CPU scoring controls.
+- [ ] **4E** Measure E4 live insertion and E5 query-only, ingestion-only and two mixed schedules.
+- [ ] **4F** Check records, generate plots, document limits and stop for review.
 
 ## Phase 5 — Analyze and refine the contribution
 

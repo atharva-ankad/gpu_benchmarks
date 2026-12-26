@@ -2,10 +2,12 @@
 
 **Project:** Precision vs. Structure — Embedding Compression for Memory-Constrained Local Multimodal Retrieval  
 **Author:** Atharva R. Ankad | Integrated M.Tech CSE (CDS), VIT Bhopal  
-**Version** 1.2 · 26 December 2026  
+**Version** 1.3 · 26 December 2026  
 **Companion** [Implementation plan](IMPLEMENTATION_PLAN.md)
 
-**Phase 2 validated.** Both encoders passed the RTX 2050 feasibility checks (F1). Exact retrieval (F4) passed on three ViDoRe v1 test splits and both Flickr30k directions. CPU and CUDA returned identical ordered top tens for all 7,445 queries. See the [measured baseline](PHASE2_RESULTS.md) and [validation sequence](IMPLEMENTATION_PLAN.md#validation-sequence). Phase 3 awaits owner approval.
+**Phase 2 validated.** Both encoders passed the RTX 2050 feasibility checks (F1). Exact retrieval (F4) passed on three ViDoRe v1 test splits and both Flickr30k directions. CPU and CUDA returned identical ordered top tens for all 7,445 queries. See the [measured baseline](PHASE2_RESULTS.md) and [validation sequence](IMPLEMENTATION_PLAN.md#validation-sequence). The owner approved Phase 3.
+
+**Phase 3 validated.** The [compression and insertion report](PHASE3_RESULTS.md) records measured savings for 46 searchable compressed indexes (F5) and live insertion checks with versioned snapshots (F6). These checks use rendered pages, images and captions. The Phase 4 research experiments await owner approval.
 
 ## 1. Problem
 
