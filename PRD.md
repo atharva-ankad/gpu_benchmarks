@@ -2,12 +2,14 @@
 
 **Project:** Precision vs. Structure — Embedding Compression for Memory-Constrained Local Multimodal Retrieval  
 **Author:** Atharva R. Ankad | Integrated M.Tech CSE (CDS), VIT Bhopal  
-**Version** 1.3 · 26 December 2026  
+**Version** 1.4 · 26 December 2026  
 **Companion** [Implementation plan](IMPLEMENTATION_PLAN.md)
 
 **Phase 2 validated.** Both encoders passed the RTX 2050 feasibility checks (F1). Exact retrieval (F4) passed on three ViDoRe v1 test splits and both Flickr30k directions. CPU and CUDA returned identical ordered top tens for all 7,445 queries. See the [measured baseline](PHASE2_RESULTS.md) and [validation sequence](IMPLEMENTATION_PLAN.md#validation-sequence). The owner approved Phase 3.
 
-**Phase 3 validated.** The [compression and insertion report](PHASE3_RESULTS.md) records measured savings for 46 searchable compressed indexes (F5) and live insertion checks with versioned snapshots (F6). These checks use rendered pages, images and captions. The Phase 4 research experiments await owner approval.
+**Phase 3 validated.** The [compression and insertion report](PHASE3_RESULTS.md) records measured savings for 46 searchable compressed indexes (F5) and live insertion checks with versioned snapshots (F6). These checks use rendered pages, images and captions. The owner approved Phase 4.
+
+**Phase 4 measured.** The [experiment report](PHASE4_RESULTS.md) covers E1–E5 and the reproducible benchmark harness (F7). The largest stable real pools were 1,500 pages and 1,000 images. The physical memory limit remains unknown. The live trials covered 128 to 133 pages. Phase 5 awaits approval.
 
 ## 1. Problem
 
@@ -44,7 +46,7 @@ The laptop reported 3,792.6 MiB of CUDA memory and 7.5 GiB of host RAM. Each pro
 | ColModernVBERT | 1,149 × 128 per sample page | 21 × 128 | 294,144 | 962.7 / 1,064 MiB |
 | SigLIP Base/16 | 1 × 768 per photo | 1 × 768 per caption | 1,536 | 415.2 / 434 MiB |
 
-All valid vectors were finite and nonzero. Both probes ranked the matching example first and agreed with their reference scorers within tolerance. The [feasibility report](README.md) records latency, host RAM, NVML readings and loader warnings. These measurements cover the sample inputs only. Phase 2 measured retrieval quality on fixed test splits. Maximum corpus capacity and concurrent performance remain unmeasured.
+All valid vectors were finite and nonzero. Both probes ranked the matching example first and agreed with their reference scorers within tolerance. The [feasibility report](README.md) records latency, host RAM, NVML readings and loader warnings. These measurements cover the sample inputs only. Phase 2 measured retrieval quality on fixed test splits. Phase 4 measured budget-limited capacity and short live contention workloads.
 
 ## 4. Scope
 

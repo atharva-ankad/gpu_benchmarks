@@ -1,10 +1,17 @@
 # Precision vs. Structure
 
+## Phase 4
+
+**E1–E5 complete on the RTX 2050.** See the [measurements and limits](PHASE4_RESULTS.md),
+[CSV files and figures](phase4_results/), [reproduction guide](experiments/README.md)
+and [implementation plan](IMPLEMENTATION_PLAN.md#phase-4-milestones). Phase 5 awaits review.
+Raw event logs and the failed pilot remain under `results/phase4/`.
+
 ## Phase 3
 
 **Compression and incremental indexing passed.** Review the [results and limitations](PHASE3_RESULTS.md),
 [46-row storage table](PHASE3_STORAGE.csv) and [implementation milestones](IMPLEMENTATION_PLAN.md#milestones).
-Phase 4 awaits approval. No new packages or downloads are required in this workspace.
+No new packages or downloads are required in this workspace.
 
 ### Check existing indexes
 

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="248" viewBox="0 0 940 248" role="img">
+<title>E4    Insertions  ·  32 images</title><desc>Live encoding and durable insertions. Each panel has its own scale.</desc>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#132d42">
+<text x="20" y="32" font-size="20" font-weight="700" text-anchor="start">E4    Insertions  ·  32 images</text>
+<text x="20" y="57" font-size="12" font-weight="400" text-anchor="start">Live encoding and durable insertions. Each panel has its own scale.</text>
+<text x="198" y="91" font-size="14" font-weight="700" text-anchor="start">Service P50 (ms)</text>
+<text x="198" y="110" font-size="11" font-weight="400" text-anchor="start">0</text>
+<text x="356" y="110" font-size="11" font-weight="400" text-anchor="end">16</text>
+<text x="443" y="91" font-size="14" font-weight="700" text-anchor="start">Compress P50 (ms)</text>
+<text x="443" y="110" font-size="11" font-weight="400" text-anchor="start">0</text>
+<text x="601" y="110" font-size="11" font-weight="400" text-anchor="end">1</text>
+<text x="688" y="91" font-size="14" font-weight="700" text-anchor="start">Items per second</text>
+<text x="688" y="110" font-size="11" font-weight="400" text-anchor="start">0</text>
+<text x="846" y="110" font-size="11" font-weight="400" text-anchor="end">77</text>
+<text x="20" y="134" font-size="13" font-weight="700" text-anchor="start">FP16 · B0</text>
+<rect x="198" y="123" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="123" width="133.31" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="134" font-size="13" font-weight="400" text-anchor="end">13.50</text>
+<rect x="443" y="123" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="123" width="10.77" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="134" font-size="13" font-weight="400" text-anchor="end">0.068</text>
+<rect x="688" y="123" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="123" width="143.58" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="134" font-size="13" font-weight="400" text-anchor="end">69.97</text>
+<text x="20" y="166" font-size="13" font-weight="400" text-anchor="start">INT8</text>
+<rect x="198" y="155" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="155" width="138.76" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="166" font-size="13" font-weight="400" text-anchor="end">14.05</text>
+<rect x="443" y="155" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="155" width="19.17" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="166" font-size="13" font-weight="400" text-anchor="end">0.121</text>
+<rect x="688" y="155" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="155" width="137.17" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="166" font-size="13" font-weight="400" text-anchor="end">66.85</text>
+<text x="20" y="198" font-size="13" font-weight="400" text-anchor="start">Packed signs</text>
+<rect x="198" y="187" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="187" width="132.10" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="198" font-size="13" font-weight="400" text-anchor="end">13.38</text>
+<rect x="443" y="187" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="187" width="13.90" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="198" font-size="13" font-weight="400" text-anchor="end">0.088</text>
+<rect x="688" y="187" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="187" width="142.86" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="198" font-size="13" font-weight="400" text-anchor="end">69.62</text>
+</g></svg>

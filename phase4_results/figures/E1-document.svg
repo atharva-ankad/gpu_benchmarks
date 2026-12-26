@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="632" viewBox="0 0 940 632" role="img">
+<title>E1    Page retrieval  ·  nDCG@5</title><desc>Full test splits. Structural percentages show retained rows per page.</desc>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#132d42">
+<text x="20" y="32" font-size="20" font-weight="700" text-anchor="start">E1    Page retrieval  ·  nDCG@5</text>
+<text x="20" y="57" font-size="12" font-weight="400" text-anchor="start">Full test splits. Structural percentages show retained rows per page.</text>
+<text x="198" y="91" font-size="14" font-weight="700" text-anchor="start">ArxivQA</text>
+<text x="198" y="110" font-size="11" font-weight="400" text-anchor="start">0</text>
+<text x="356" y="110" font-size="11" font-weight="400" text-anchor="end">1</text>
+<text x="443" y="91" font-size="14" font-weight="700" text-anchor="start">InfoVQA</text>
+<text x="443" y="110" font-size="11" font-weight="400" text-anchor="start">0</text>
+<text x="601" y="110" font-size="11" font-weight="400" text-anchor="end">1</text>
+<text x="688" y="91" font-size="14" font-weight="700" text-anchor="start">DocVQA</text>
+<text x="688" y="110" font-size="11" font-weight="400" text-anchor="start">0</text>
+<text x="846" y="110" font-size="11" font-weight="400" text-anchor="end">1</text>
+<text x="20" y="134" font-size="13" font-weight="700" text-anchor="start">FP16 · B0</text>
+<rect x="198" y="123" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="123" width="118.45" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="134" font-size="13" font-weight="400" text-anchor="end">0.7497</text>
+<rect x="443" y="123" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="123" width="136.78" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="134" font-size="13" font-weight="400" text-anchor="end">0.8657</text>
+<rect x="688" y="123" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="123" width="88.54" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="134" font-size="13" font-weight="400" text-anchor="end">0.5604</text>
+<text x="20" y="166" font-size="13" font-weight="400" text-anchor="start">INT8</text>
+<rect x="198" y="155" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="155" width="118.49" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="166" font-size="13" font-weight="400" text-anchor="end">0.7499</text>
+<rect x="443" y="155" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="155" width="136.66" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="166" font-size="13" font-weight="400" text-anchor="end">0.8649</text>
+<rect x="688" y="155" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="155" width="88.54" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="166" font-size="13" font-weight="400" text-anchor="end">0.5604</text>
+<text x="20" y="198" font-size="13" font-weight="400" text-anchor="start">Packed signs</text>
+<rect x="198" y="187" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="187" width="113.20" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="198" font-size="13" font-weight="400" text-anchor="end">0.7165</text>
+<rect x="443" y="187" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="187" width="131.94" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="198" font-size="13" font-weight="400" text-anchor="end">0.8350</text>
+<rect x="688" y="187" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="187" width="82.24" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="198" font-size="13" font-weight="400" text-anchor="end">0.5205</text>
+<text x="20" y="230" font-size="13" font-weight="400" text-anchor="start">Random 50%</text>
+<rect x="198" y="219" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="219" width="112.35" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="230" font-size="13" font-weight="400" text-anchor="end">0.7111</text>
+<rect x="443" y="219" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="219" width="131.50" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="230" font-size="13" font-weight="400" text-anchor="end">0.8323</text>
+<rect x="688" y="219" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="219" width="83.31" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="230" font-size="13" font-weight="400" text-anchor="end">0.5273</text>
+<text x="20" y="262" font-size="13" font-weight="400" text-anchor="start">Random 25%</text>
+<rect x="198" y="251" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="251" width="107.13" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="262" font-size="13" font-weight="400" text-anchor="end">0.6780</text>
+<rect x="443" y="251" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="251" width="120.40" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="262" font-size="13" font-weight="400" text-anchor="end">0.7620</text>
+<rect x="688" y="251" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="251" width="75.47" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="262" font-size="13" font-weight="400" text-anchor="end">0.4776</text>
+<text x="20" y="294" font-size="13" font-weight="400" text-anchor="start">Random 12.5%</text>
+<rect x="198" y="283" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="283" width="98.18" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="294" font-size="13" font-weight="400" text-anchor="end">0.6214</text>
+<rect x="443" y="283" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="283" width="110.55" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="294" font-size="13" font-weight="400" text-anchor="end">0.6997</text>
+<rect x="688" y="283" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="283" width="66.91" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="294" font-size="13" font-weight="400" text-anchor="end">0.4235</text>
+<text x="20" y="326" font-size="13" font-weight="400" text-anchor="start">Diverse 50%</text>
+<rect x="198" y="315" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="315" width="117.83" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="326" font-size="13" font-weight="400" text-anchor="end">0.7458</text>
+<rect x="443" y="315" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="315" width="134.91" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="326" font-size="13" font-weight="400" text-anchor="end">0.8539</text>
+<rect x="688" y="315" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="315" width="87.29" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="326" font-size="13" font-weight="400" text-anchor="end">0.5524</text>
+<text x="20" y="358" font-size="13" font-weight="400" text-anchor="start">Diverse 25%</text>
+<rect x="198" y="347" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="347" width="115.61" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="358" font-size="13" font-weight="400" text-anchor="end">0.7317</text>
+<rect x="443" y="347" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="347" width="131.83" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="358" font-size="13" font-weight="400" text-anchor="end">0.8344</text>
+<rect x="688" y="347" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="347" width="85.31" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="358" font-size="13" font-weight="400" text-anchor="end">0.5399</text>
+<text x="20" y="390" font-size="13" font-weight="400" text-anchor="start">Diverse 12.5%</text>
+<rect x="198" y="379" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="379" width="112.52" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="390" font-size="13" font-weight="400" text-anchor="end">0.7122</text>
+<rect x="443" y="379" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="379" width="119.54" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="390" font-size="13" font-weight="400" text-anchor="end">0.7566</text>
+<rect x="688" y="379" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="379" width="81.02" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="390" font-size="13" font-weight="400" text-anchor="end">0.5128</text>
+<text x="20" y="422" font-size="13" font-weight="400" text-anchor="start">Pool 50%</text>
+<rect x="198" y="411" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="411" width="115.81" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="422" font-size="13" font-weight="400" text-anchor="end">0.7330</text>
+<rect x="443" y="411" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="411" width="134.94" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="422" font-size="13" font-weight="400" text-anchor="end">0.8541</text>
+<rect x="688" y="411" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="411" width="87.10" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="422" font-size="13" font-weight="400" text-anchor="end">0.5512</text>
+<text x="20" y="454" font-size="13" font-weight="400" text-anchor="start">Pool 25%</text>
+<rect x="198" y="443" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="443" width="112.33" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="454" font-size="13" font-weight="400" text-anchor="end">0.7110</text>
+<rect x="443" y="443" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="443" width="131.35" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="454" font-size="13" font-weight="400" text-anchor="end">0.8314</text>
+<rect x="688" y="443" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="443" width="81.86" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="454" font-size="13" font-weight="400" text-anchor="end">0.5181</text>
+<text x="20" y="486" font-size="13" font-weight="400" text-anchor="start">Pool 12.5%</text>
+<rect x="198" y="475" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="475" width="102.99" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="486" font-size="13" font-weight="400" text-anchor="end">0.6518</text>
+<rect x="443" y="475" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="475" width="125.35" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="486" font-size="13" font-weight="400" text-anchor="end">0.7933</text>
+<rect x="688" y="475" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="475" width="73.47" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="486" font-size="13" font-weight="400" text-anchor="end">0.4650</text>
+<text x="20" y="518" font-size="13" font-weight="400" text-anchor="start">Merge 50%</text>
+<rect x="198" y="507" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="507" width="118.43" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="518" font-size="13" font-weight="400" text-anchor="end">0.7495</text>
+<rect x="443" y="507" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="507" width="135.54" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="518" font-size="13" font-weight="400" text-anchor="end">0.8579</text>
+<rect x="688" y="507" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="507" width="87.94" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="518" font-size="13" font-weight="400" text-anchor="end">0.5566</text>
+<text x="20" y="550" font-size="13" font-weight="400" text-anchor="start">Merge 25%</text>
+<rect x="198" y="539" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="539" width="115.69" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="550" font-size="13" font-weight="400" text-anchor="end">0.7322</text>
+<rect x="443" y="539" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="539" width="132.97" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="550" font-size="13" font-weight="400" text-anchor="end">0.8416</text>
+<rect x="688" y="539" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="539" width="85.77" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="550" font-size="13" font-weight="400" text-anchor="end">0.5429</text>
+<text x="20" y="582" font-size="13" font-weight="400" text-anchor="start">Merge 12.5%</text>
+<rect x="198" y="571" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="571" width="113.26" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="582" font-size="13" font-weight="400" text-anchor="end">0.7168</text>
+<rect x="443" y="571" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="571" width="128.15" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="582" font-size="13" font-weight="400" text-anchor="end">0.8111</text>
+<rect x="688" y="571" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="571" width="79.41" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="582" font-size="13" font-weight="400" text-anchor="end">0.5026</text>
+</g></svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="695" height="248" viewBox="0 0 695 248" role="img">
+<title>E2    Photos fitting a GPU payload budget</title><desc>Real prefix counts. Values at 1000 exhaust the corpus. Runtime allocations are separate.</desc>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#132d42">
+<text x="20" y="32" font-size="20" font-weight="700" text-anchor="start">E2    Photos fitting a GPU payload budget</text>
+<text x="20" y="57" font-size="12" font-weight="400" text-anchor="start">Real prefix counts. Values at 1000 exhaust the corpus. Runtime allocations are separate.</text>
+<text x="198" y="91" font-size="14" font-weight="700" text-anchor="start">64 KiB</text>
+<text x="198" y="110" font-size="11" font-weight="400" text-anchor="start">0</text>
+<text x="356" y="110" font-size="11" font-weight="400" text-anchor="end">1000</text>
+<text x="443" y="91" font-size="14" font-weight="700" text-anchor="start">512 KiB</text>
+<text x="443" y="110" font-size="11" font-weight="400" text-anchor="start">0</text>
+<text x="601" y="110" font-size="11" font-weight="400" text-anchor="end">1000</text>
+<text x="20" y="134" font-size="13" font-weight="700" text-anchor="start">FP16 · B0</text>
+<rect x="198" y="123" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="123" width="6.64" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="134" font-size="13" font-weight="400" text-anchor="end">42</text>
+<rect x="443" y="123" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="123" width="53.88" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="134" font-size="13" font-weight="400" text-anchor="end">341</text>
+<text x="20" y="166" font-size="13" font-weight="400" text-anchor="start">INT8</text>
+<rect x="198" y="155" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="155" width="13.27" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="166" font-size="13" font-weight="400" text-anchor="end">84</text>
+<rect x="443" y="155" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="155" width="107.28" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="166" font-size="13" font-weight="400" text-anchor="end">679</text>
+<text x="20" y="198" font-size="13" font-weight="400" text-anchor="start">Packed signs</text>
+<rect x="198" y="187" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="187" width="107.76" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="198" font-size="13" font-weight="400" text-anchor="end">682</text>
+<rect x="443" y="187" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="187" width="158.00" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="198" font-size="13" font-weight="400" text-anchor="end">1000</text>
+</g></svg>

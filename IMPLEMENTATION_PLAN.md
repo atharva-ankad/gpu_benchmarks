@@ -9,12 +9,12 @@
 - [x] Phase 1 — Hardware and model feasibility on the RTX 2050 (F1).
 - [x] Phase 2 — Uncompressed retrieval baseline.
 - [x] Phase 3 — Compression and incremental index.
-- [ ] Phase 4 — Experiments E1–E5.
+- [x] Phase 4 — Experiments E1–E5.
 - [ ] Phase 5 — Analysis.
 - [ ] Phase 6 — Working application.
 - [ ] Phase 7 — Manuscript and artifact.
 
-Phase 2 passed on 26 December 2026. See the [measured results](PHASE2_RESULTS.md) and [reproduction commands](README.md#repeat-the-validation-offline). Phase 3 passed on 26 December 2026. See the [compression results](PHASE3_RESULTS.md) and [storage measurements](PHASE3_STORAGE.csv). The owner approved Phase 4. Phase 5 requires a separate review. The project owner manages Git and GitHub.
+Phase 2 passed on 26 December 2026. See the [measured results](PHASE2_RESULTS.md) and [reproduction commands](README.md#repeat-the-validation-offline). Phase 3 passed on 26 December 2026. See the [compression results](PHASE3_RESULTS.md) and [storage measurements](PHASE3_STORAGE.csv). Phase 4 passed on 26 December 2026. Review the [measurements](PHASE4_RESULTS.md) and [reproduction guide](experiments/README.md). Phase 5 awaits explicit approval. The project owner manages Git and GitHub.
 
 ## Phase 1 — Validate models and hardware
 
@@ -127,12 +127,20 @@ Start with a small E5 proof of concept before full E1–E4 runs, so index concur
 
 ### Phase 4 milestones
 
-- [ ] **4A** Run a small E5 pilot with real encoding, snapshot checks and logged queue delays before scaling.
-- [ ] **4B** Evaluate full E1 rankings for every variant against B0.
-- [ ] **4C** Measure E2 storage, resident and streamed capacity, RSS and GPU memory.
-- [ ] **4D** Run repeated E3 latency measurements with CPU scoring controls.
-- [ ] **4E** Measure E4 live insertion and E5 query-only, ingestion-only and two mixed schedules.
-- [ ] **4F** Check records, generate plots, document limits and stop for review.
+- [x] **4A** The first pilot exposed a missing decoder delegation in the timing wrapper. The corrected INT8 pilot passed with 16 initial pages, 10 queries, two live commits and three query service intervals overlapping ingestion. Snapshots progressed from version 2 to 4. The encoder mutex caused up to 755 ms of query wait. Both records were retained.
+- [x] **4B** All 51 task and method combinations completed. The blocked scorer reproduced the ordered top tens for all 7,445 B0 queries. The raw results retain per-query metrics and rankings.
+- [x] **4C** All 18 isolated memory jobs passed. Each prefix passed streamed search and three resident searches. Under 64 MiB, FP16 held 295 pages, INT8 held 586 and binary held the complete 1,500-page pool. All methods fit the available corpus without an artificial cap.
+- [x] **4D** Completed four repetitions of 32 live queries per configuration. All 1,280 paired CPU and CUDA rankings matched. CPU median scoring time was lower on these fixed workloads. INT8 and binary raised median end-to-end latency on Flickr30k.
+- [x] **4E** E4 committed all 152 live additions across ten isolated trials. Throughput ranged from 1.42 to 1.45 pages/s and 66.85 to 69.97 photos/s. E5 completed all 16 configurations with 360 queries and 60 live commits. No requests were dropped.
+- [x] **4F** Both environments passed 64 tests. Regenerated five CSV tables and ten SVG plots byte for byte. Verified 3,545 prior file hashes and archived both pilots and all successful trials.
+
+### Workload choices after the pilot
+
+E2 uses the real 1,500-page pool in ArxivQA, InfoVQA and DocVQA order plus a separate 1,000-photo gallery. Test payload caps of 8 and 64 MiB for pages and 64 and 512 KiB for photos, separately from total process memory. E3 and E4 compare all precision formats and four 25% structural methods on documents, plus precision formats on images. E3 uses four repeats of 32 seeded requests after three warm-ups. E4 adds eight pages or 32 images to 128 existing items. E5 uses 128 initial pages, 30 queries at 200 ms intervals and five live additions at 1,200 or 350 ms intervals. Compare B0, INT8, binary and 25% similarity merging. These smaller systems workloads are separate from E1 evaluation.
+
+### Phase 4 validation decision
+
+**Passed for the tested workloads.** See the [results and limitations](PHASE4_RESULTS.md) and [selected run IDs](phase4_results/runs.json). The first pilot exposed a wrapper defect, which was corrected before scaling. All 59 full-suite jobs completed. Capacity is bounded by the available real data and the stated payload budgets. E5 high-rate P95 response times were 2.02–2.30 seconds with one shared encoder. No sustained-rate or physical OOM threshold was established. Work stopped before Phase 5.
 
 ## Phase 5 — Analyze and refine the contribution
 

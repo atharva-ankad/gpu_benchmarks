@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="248" viewBox="0 0 940 248" role="img">
+<title>E3    Live search  ·  1,000 images</title><desc>Milliseconds including query encoding and CUDA search. Four repeats of 32 requests after warm-up.</desc>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#132d42">
+<text x="20" y="32" font-size="20" font-weight="700" text-anchor="start">E3    Live search  ·  1,000 images</text>
+<text x="20" y="57" font-size="12" font-weight="400" text-anchor="start">Milliseconds including query encoding and CUDA search. Four repeats of 32 requests after warm-up.</text>
+<text x="198" y="91" font-size="14" font-weight="700" text-anchor="start">P50 (ms)</text>
+<text x="198" y="110" font-size="11" font-weight="400" text-anchor="start">0</text>
+<text x="356" y="110" font-size="11" font-weight="400" text-anchor="end">30</text>
+<text x="443" y="91" font-size="14" font-weight="700" text-anchor="start">P95 (ms)</text>
+<text x="443" y="110" font-size="11" font-weight="400" text-anchor="start">0</text>
+<text x="601" y="110" font-size="11" font-weight="400" text-anchor="end">34</text>
+<text x="688" y="91" font-size="14" font-weight="700" text-anchor="start">P99 (ms)</text>
+<text x="688" y="110" font-size="11" font-weight="400" text-anchor="start">0</text>
+<text x="846" y="110" font-size="11" font-weight="400" text-anchor="end">45</text>
+<text x="20" y="134" font-size="13" font-weight="700" text-anchor="start">FP16 · B0</text>
+<rect x="198" y="123" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="123" width="127.98" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="134" font-size="13" font-weight="400" text-anchor="end">24.3</text>
+<rect x="443" y="123" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="123" width="136.18" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="134" font-size="13" font-weight="400" text-anchor="end">29.3</text>
+<rect x="688" y="123" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="123" width="118.47" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="134" font-size="13" font-weight="400" text-anchor="end">33.7</text>
+<text x="20" y="166" font-size="13" font-weight="400" text-anchor="start">INT8</text>
+<rect x="198" y="155" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="155" width="143.26" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="166" font-size="13" font-weight="400" text-anchor="end">27.2</text>
+<rect x="443" y="155" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="155" width="142.10" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="166" font-size="13" font-weight="400" text-anchor="end">30.6</text>
+<rect x="688" y="155" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="155" width="140.54" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="166" font-size="13" font-weight="400" text-anchor="end">40.0</text>
+<text x="20" y="198" font-size="13" font-weight="400" text-anchor="start">Packed signs</text>
+<rect x="198" y="187" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="187" width="135.04" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="198" font-size="13" font-weight="400" text-anchor="end">25.6</text>
+<rect x="443" y="187" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="187" width="132.72" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="198" font-size="13" font-weight="400" text-anchor="end">28.6</text>
+<rect x="688" y="187" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="688" y="187" width="103.87" height="11" rx="2" fill="#ab4a1b"/>
+<text x="913" y="198" font-size="13" font-weight="400" text-anchor="end">29.6</text>
+</g></svg>

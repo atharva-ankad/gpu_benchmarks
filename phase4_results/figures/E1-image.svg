@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="695" height="248" viewBox="0 0 695 248" role="img">
+<title>E1    Flickr30k  ·  Recall@1</title><desc>Full test splits. Structural percentages show retained rows per page.</desc>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#132d42">
+<text x="20" y="32" font-size="20" font-weight="700" text-anchor="start">E1    Flickr30k  ·  Recall@1</text>
+<text x="20" y="57" font-size="12" font-weight="400" text-anchor="start">Full test splits. Structural percentages show retained rows per page.</text>
+<text x="198" y="91" font-size="14" font-weight="700" text-anchor="start">Text to image</text>
+<text x="198" y="110" font-size="11" font-weight="400" text-anchor="start">0</text>
+<text x="356" y="110" font-size="11" font-weight="400" text-anchor="end">1</text>
+<text x="443" y="91" font-size="14" font-weight="700" text-anchor="start">Image to text</text>
+<text x="443" y="110" font-size="11" font-weight="400" text-anchor="start">0</text>
+<text x="601" y="110" font-size="11" font-weight="400" text-anchor="end">1</text>
+<text x="20" y="134" font-size="13" font-weight="700" text-anchor="start">FP16 · B0</text>
+<rect x="198" y="123" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="123" width="117.99" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="134" font-size="13" font-weight="400" text-anchor="end">0.7468</text>
+<rect x="443" y="123" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="123" width="140.78" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="134" font-size="13" font-weight="400" text-anchor="end">0.8910</text>
+<text x="20" y="166" font-size="13" font-weight="400" text-anchor="start">INT8</text>
+<rect x="198" y="155" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="155" width="118.03" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="166" font-size="13" font-weight="400" text-anchor="end">0.7470</text>
+<rect x="443" y="155" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="155" width="140.78" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="166" font-size="13" font-weight="400" text-anchor="end">0.8910</text>
+<text x="20" y="198" font-size="13" font-weight="400" text-anchor="start">Packed signs</text>
+<rect x="198" y="187" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="198" y="187" width="96.29" height="11" rx="2" fill="#006d77"/>
+<text x="423" y="198" font-size="13" font-weight="400" text-anchor="end">0.6094</text>
+<rect x="443" y="187" width="158.00" height="11" rx="2" fill="#e1e8ef"/>
+<rect x="443" y="187" width="114.39" height="11" rx="2" fill="#3559a6"/>
+<text x="668" y="198" font-size="13" font-weight="400" text-anchor="end">0.7240</text>
+</g></svg>
