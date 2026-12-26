@@ -7,14 +7,14 @@
 
 - [x] Research direction, preliminary literature review and supervisor briefing.
 - [x] Phase 1 — Hardware and model feasibility on the RTX 2050 (F1).
-- [ ] Phase 2 — Uncompressed retrieval baseline.
+- [x] Phase 2 — Uncompressed retrieval baseline.
 - [ ] Phase 3 — Compression and incremental index.
 - [ ] Phase 4 — Experiments E1–E5.
 - [ ] Phase 5 — Analysis.
 - [ ] Phase 6 — Working application.
 - [ ] Phase 7 — Manuscript and artifact.
 
-Phase 2 is in progress. The project owner manages Git and GitHub. Phase 3 requires a validated Phase 2 and explicit owner approval.
+Phase 2 passed on 26 December 2026. See the [measured results](PHASE2_RESULTS.md) and [reproduction commands](README.md#repeat-the-validation-offline). Work has stopped for owner review. Phase 3 requires explicit approval. The project owner manages Git and GitHub.
 
 ## Phase 1 — Validate models and hardware
 
@@ -37,13 +37,33 @@ The [feasibility report](README.md) summarizes the measurements and reproduction
 - [x] **2A — Freeze inputs and budget.** Pinned the official ViDoRe v1 ArxivQA BEIR test split. All three SHA-256 checks passed. Found 500 unique page IDs, 500 unique query IDs and 500 judgments, with no duplicate image bytes, repeated query texts or unjudged pages.
 - [x] **2B — Encode and resume.** The document encoder streamed one page at a time and stored valid vectors in uncompressed NumPy shards. Tests covered interruption, restart, incompatible IDs, invalid rows and corrupt payloads.
 - [x] **2C — Retrieve and evaluate.** Tested exact blocked MaxSim against an independent exhaustive scorer, including masks, negative scores, ties and multiple positives. The pilot saved rankings, per-query metrics, timings and memory.
-- [ ] **2D — Validate ArxivQA.** The CPU pilot passed. The full FP16 run is underway on the host RTX 2050. The first 120 pages passed checksum, dimension and vector checks. Verify the [reports and acceptance checks](README.md#scoring-decisions) before proceeding.
-- [ ] **2E — Extend document coverage.** After 2D, budget and validate InfoVQA and DocVQA separately, retaining all negatives and official relevance judgments.
-- [ ] **2F — Validate the image track.** Use a separate SigLIP index and documented Flickr30k test split. Check normalized scores, caption mappings and CPU control. Review both tracks before closing Phase 2.
+- [x] **2D — Validate ArxivQA.** All 500 queries searched all 500 pages. The GPU and CPU returned identical ordered top tens and metrics. Maximum shared-hit score difference was 0.00000382 or less. The independent report checks and all 23 tests passed.
+- [x] **2E — Extend document coverage.** Validated InfoVQA and DocVQA separately after ArxivQA, retaining all negatives and official relevance judgments.
+- [x] **2F — Validate the image track.** Verified both directions on the Flickr30k Karpathy test split with a separate SigLIP index, a CPU control and an exhaustive NumPy FP64 ranking check.
 
 ### Initial resource estimate (before dataset download)
 
 [ArxivQA test](https://huggingface.co/datasets/vidore/arxivqa_test_subsampled_beir/tree/4abc1ddbb7247b6bb1447227923c0b9ebef5dd49) has 500 pages, 500 queries and 500 judgments. The three Parquet files total 77,202,741 bytes (73.6 MiB). At the Phase 1 sample lengths, 500 × (1,149 + 21) × 128 × 2 bytes gives 142.8 MiB of FP16 payload. Allow 1 GiB free for input, variable lengths, manifests, checkpoints and rankings, excluding the existing model cache. The host showed 22 GiB free disk and 3.1 GiB available RAM. Plan for roughly 3 GiB host RAM and 1.5–2 GiB VRAM with one image at a time, based on the Phase 1 peaks of 2,338 MiB RSS and 1,164 MiB NVML process usage. These are estimates. Measure actual sizes and peaks before scaling.
+
+### Full document runs
+
+ArxivQA used 112.45 MiB for the two FP16 stores including indexes. Peak host RSS was 2,377 MiB and peak CUDA reservation was 1,252 MiB. Search took 9.004 s on CUDA and 18.111 s on CPU. nDCG@5 was 0.749656, Recall@1 was 0.668, Recall@5 was 0.826 and MRR@10 was 0.730316. The paired report is `results/phase2/arxivqa/B0-comparison-1798273175142534934.json`.
+
+**2E budget before download.** The pinned InfoVQA and DocVQA Parquet files total approximately 168.1 and 278.8 MiB respectively. Allow 1 GiB disk per split for source, variable-length vectors, manifests and results. Based on ArxivQA, budget 3 GiB host RAM and 2 GiB VRAM for one encoder at a time. Before InfoVQA, the host showed 22 GiB free disk, 3.9 GiB available RAM and 3,793 MiB free VRAM.
+
+The DocVQA download began with 22 GiB free disk, 3.0 GiB available RAM and 2,481 MiB free GPU memory during InfoVQA. Both datasets passed SHA-256 checks and a direct comparison of every manifest judgment with the original Parquet rows. InfoVQA has 494 queries including three with multiple relevant pages. DocVQA has 451 including 22 with multiple relevant pages. Both use all 500 pages. Each model run is isolated. Input preparation can overlap with encoding of a different split, so the initial timings include possible background I/O.
+
+InfoVQA passed on all 247,000 pairs with identical CPU and CUDA top tens and nDCG@5 of 0.865673. The largest shared-hit score difference was below 0.000004. The two stores used 91.45 MiB. Peak RSS reached 3,166 MiB, slightly over the estimate. Allow 4 GiB available host memory for future document runs. DocVQA started with 4.5 GiB available RAM, 21 GiB free disk and 3,793 MiB free VRAM. The test suite passed 25 checks with only the pending DocVQA evidence check skipped.
+
+DocVQA passed on 225,500 pairs with identical top tens and nDCG@5 of 0.560399. The two stores used 133.07 MiB, peak RSS was 2,669 MiB and the peak CUDA reservation was 1,252 MiB. All three document result sets passed independent verification. The suite passed 31 checks with only the pending Flickr30k run skipped.
+
+### Full image run
+
+**2F budget before download.** The Flickr30k Karpathy test Parquet and independent annotation CSV require about 147.2 MiB. The FP16 payload for 1,000 images and 5,000 captions is 8.79 MiB (6,000 × 768 × 2 bytes). Allow 1 GiB free disk for sources and outputs, 2.5 GiB host RAM and 1 GiB VRAM for batch-one SigLIP, based on Phase 1. The preflight showed 22 GiB free disk, 2.9 GiB available host RAM and 2,481 MiB free GPU memory. Only test images were downloaded. All 1,000 filenames and 5,000 captions matched the separate test annotations in order within each image. The document encoder exited before SigLIP loaded.
+
+Before SigLIP, the host showed 21 GiB free disk, 4.1 GiB available RAM and 3,793 MiB free VRAM. The tokenizer audit flagged caption 118950 (90 tokens). The encoder uses explicit truncation to 64 positions and checks every actual input for valid IDs and terminal EOS.
+
+The two Flickr30k stores used 8.96 MiB. Peak RSS was 2,013 MiB and the CUDA reservation peaked at 434 MiB. Caption-to-image Recall@1 was 0.7468 and image-to-caption Recall@1 was 0.8910. The cosine rankings matched across CUDA, CPU and independent FP64 calculations for all 6,000 queries.
 
 ### ArxivQA pilot evidence
 
@@ -51,17 +71,18 @@ The CPU FP32 integration run used the first 12 corpus rows and first 12 numeric 
 
 All 22 tests passed under both Python environments on CPU, including all 144 pilot scores against an independent FP64 reference and a separate scikit-learn check of nDCG@5. A second validation reused the shard files byte for byte. The initial sandbox CUDA attempt failed before inference. The host retry started with 22 GiB free disk, 3.6 GiB available RAM and 3,793 MiB free GPU memory.
 
-### Deliverable checklist
+### Phase 2 validation decision
 
-1. Select ViDoRe v1 subsets; create corpus and query/qrels manifests from official splits. Inspect duplicates and image/page IDs.
-2. Implement disk-backed streaming document embedding with checkpoints.
-3. Implement exact blockwise MaxSim; test against a brute-force small reference, including padded/masked vectors.
-4. Calculate official-compatible retrieval metrics and save B0 results per dataset.
-5. Repeat the same approach for Flickr30k, using standard test ground truth and a separate image index.
-6. Implement CPU-resident scoring control, recording its actual scoring precision.
+**Passed.** The [results report](PHASE2_RESULTS.md) links the dataset sources and identifies the local runs. All 33 tests passed in both existing environments without skips. Phase 1 script, requirement, test and result checksums were unchanged.
 
-**Deliverables:** valid manifests, canonical embeddings, ranking files, B0 quality and initial latency/memory results, tests.  
-**Gate:** baseline retrieval is correct, evaluated against proper relevance labels, and does not load every dataset into RAM simultaneously.
+- [x] Verify pinned test sources, split counts, identifiers, duplicates and relevance mappings.
+- [x] Store valid FP16 embeddings on disk with restartable, checksummed shards.
+- [x] Verify exact blocked MaxSim with variable lengths, negative scores and masked padding.
+- [x] Save all document rankings, per-query metrics and initial timing and memory records.
+- [x] Verify separate pooled SigLIP retrieval in both directions.
+- [x] Compare CPU and CUDA FP32 scores on identical embeddings for every split. All ordered top tens and aggregate metrics matched.
+
+The document inputs were already rendered. Local PDF ingestion belongs to the application work. Optional ViDoRe v2 validation is deferred. The single-pass timings cover the initial baseline only. Repeated latency experiments remain in Phase 4. Phase 3 has not started.
 
 ## Phase 3 — Compression and incremental index
 

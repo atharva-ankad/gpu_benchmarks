@@ -9,8 +9,9 @@ import torch
 
 from scripts._probe import Run, check_vectors
 
-from .data import DATASET, digest, images, load_split, write_json
-from .data import REVISION as DATA_REVISION
+from . import image
+from .catalog import SPLITS
+from .data import digest, images, load_split, write_json
 from .store import Shards
 
 MODEL = "ModernVBERT/colmodernvbert-merged"
@@ -23,15 +24,18 @@ def stores(root, pilot, device):
     if device == "cpu" and not pilot:
         raise ValueError("Full B0 requires the pinned CUDA FP16 encoder")
     path = root / f"{scope}-{device}"
+    flickr = root.name == "flickr30k"
     config = dict(
-        model=MODEL,
-        revision=REVISION,
+        model=image.MODEL if flickr else MODEL,
+        revision=image.REVISION if flickr else REVISION,
         dataset_sha256=digest(root / "dataset.json"),
         scope=scope,
         device=device,
         dtype="float16" if device == "cuda" else "float32",
-        dim=128,
-        preprocessing="RGB, checkpoint defaults, final attention_mask, batch 1",
+        dim=768 if flickr else 128,
+        preprocessing=image.PROCESSING
+        if flickr
+        else "RGB, checkpoint defaults, final attention_mask, batch 1",
         packages={
             k: version(k).split("+")[0]
             for k in ("torch", "torchvision", "transformers", "sentence-transformers", "pillow")
@@ -74,12 +78,13 @@ def encode(root, pilot, device):
     path, pages, questions, _ = stores(root, pilot, device)
     path.mkdir(exist_ok=True)
     corpus, queries, _ = load_split(root, pilot)
-    run = Run(device, MODEL, REVISION)
+    flickr = root.name == "flickr30k"
+    run = Run(device, pages.config["model"], pages.config["revision"])
     info = run.data
     info.update(
         scope=pages.config["scope"],
-        dataset=DATASET,
-        dataset_revision=DATA_REVISION,
+        dataset=SPLITS[root.name].repo,
+        dataset_revision=SPLITS[root.name].revision,
         split="test",
         dataset_sha256=pages.config["dataset_sha256"],
         initial_counts=[pages.count, questions.count],
@@ -89,20 +94,30 @@ def encode(root, pilot, device):
     try:
         run.prepare()
         if pages.count < len(corpus) or questions.count < len(queries):
-            model = run.measure("load", lambda: load_model(run), warmup=False)
+            loader = image.Siglip if flickr else load_model
+            model = run.measure("load", lambda: loader(run), warmup=False)
+            if flickr:
+                model.audit_lengths(queries)
             for kind, store, stream, fn in (
-                ("pages", pages, images(root, corpus, pages.count), model.encode_document),
+                (
+                    "pages",
+                    pages,
+                    images(root, corpus, pages.count),
+                    model.encode if flickr else model.encode_document,
+                ),
                 (
                     "queries",
                     questions,
                     itertools.islice(queries.items(), questions.count, None),
-                    model.encode_query,
+                    model.encode if flickr else model.encode_query,
                 ),
             ):
                 if store.count == len(store.ids):
                     continue
 
                 def forward(value, fn=fn):
+                    if flickr:
+                        return fn(value)
                     (result,) = fn([value], output_value=None, show_progress_bar=False)
                     vectors = valid_tokens(result)
                     check_vectors(vectors, 128, device)
@@ -110,7 +125,9 @@ def encode(root, pilot, device):
 
                 run.measure(
                     kind,
-                    partial(store.build, stream, forward, batch=4 if pilot else 8),
+                    partial(
+                        store.build, stream, forward, batch=64 if flickr else (4 if pilot else 8)
+                    ),
                     warmup=False,
                 )
         info.update(status="passed", pages=pages.summary(), queries=questions.summary())

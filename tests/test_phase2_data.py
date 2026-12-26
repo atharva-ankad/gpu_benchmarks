@@ -55,6 +55,25 @@ class Inputs(unittest.TestCase):
         self.assertEqual(next(data.images(root, c, 5))[0], list(c)[5])
         self.assertEqual([len(x) for x in data.load_split(root, True)], [12, 12, 12])
 
+    def test_remaining_vidore_splits(self):
+        names = ["infovqa", "docvqa"]
+        if not all((data.BASE / name / "dataset.json").exists() for name in names):
+            self.skipTest("Optional ViDoRe splits absent")
+        for name, n_queries, multi in [("infovqa", 494, 3), ("docvqa", 451, 22)]:
+            root = data.BASE / name
+            corpus, questions, rels = data.load_split(root)
+            self.assertEqual(len(corpus), 500)
+            self.assertEqual(len(questions), n_queries)
+            self.assertEqual(sum(len(r) > 1 for r in rels.values()), multi)
+            source = {
+                (str(row["query-id"]), str(row["corpus-id"]), row["score"])
+                for row in data.rows(root / "source", "qrels")
+            }
+            self.assertEqual(len(source), 500)
+            self.assertEqual(source, {(q, d, v) for q, r in rels.items() for d, v in r.items()})
+            with self.assertRaises(ValueError):
+                data.load_split(root, True)
+
 
 class Storage(unittest.TestCase):
     def setUp(self):

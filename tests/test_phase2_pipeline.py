@@ -34,16 +34,17 @@ class Pipeline(unittest.TestCase):
 
     def test_no_unverified_downloads(self):
         with (
-            patch.object(data, "FILES", {"test": (1, "wrong")}),
+            patch.dict(data.SPLITS["arxivqa"].files, {"test": (1, "wrong")}, clear=True),
             patch("urllib.request.urlopen", return_value=io.BytesIO(b"x")),
             self.assertRaises(ValueError),
         ):
-            data.fetch(self.root)
-        self.assertFalse((self.root / "test.parquet").exists())
+            data.fetch(self.root / "source")
+        self.assertFalse((self.root / "source/test.parquet").exists())
 
     def test_wrong_split(self):
         data.write_json(
-            self.root / "dataset.json", dict(dataset=data.DATASET, revision="wrong", split="test")
+            self.root / "dataset.json",
+            dict(dataset=data.SPLITS["arxivqa"].repo, revision="wrong", split="test"),
         )
         with self.assertRaises(ValueError):
             data.load_split(self.root)
@@ -51,8 +52,8 @@ class Pipeline(unittest.TestCase):
     def test_pilot_vs_control(self):
         ids = [str(i) for i in range(12)]
         fixture = dict(
-            dataset=data.DATASET,
-            revision=data.REVISION,
+            dataset=data.SPLITS["arxivqa"].repo,
+            revision=data.SPLITS["arxivqa"].revision,
             split="test",
             corpus={d: {"row": int(d)} for d in ids},
             queries={q: f"query {q}" for q in ids},

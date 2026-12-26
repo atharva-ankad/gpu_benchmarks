@@ -1,71 +1,81 @@
 # Precision vs. Structure
 
-## Phase 2 · ArxivQA exact retrieval
+## Phase 2 · Exact retrieval
 
-**CPU pilot passed. Full B0 validation pending.** The first document dataset is
-the official [ViDoRe v1 ArxivQA BEIR test split](https://huggingface.co/datasets/vidore/arxivqa_test_subsampled_beir).
-The [implementation plan](IMPLEMENTATION_PLAN.md#validation-sequence) explains the sequence and resource estimates.
-The current workspace already has the inputs, model weights and packages.
+**Validated on the RTX 2050 and CPU.** See the [measured results](PHASE2_RESULTS.md)
+and [implementation plan](IMPLEMENTATION_PLAN.md#validation-sequence). Phase 3 awaits review.
+The laptop already has the models, datasets, Python environments and stored vectors.
 
-From the project directory in the RTX 2050 laptop terminal, run
+### Repeat the validation offline
+
+From this directory, run one split at a time. A successful comparison prints
+`"passed": true`. Check ArxivQA first. Stop on any mismatch.
 
 ```bash
-.venv-gpu/bin/python -B -m baseline validate
+.venv-gpu/bin/python -B -m baseline --dataset arxivqa validate
+.venv-gpu/bin/python -B -m baseline --dataset infovqa validate
+.venv-gpu/bin/python -B -m baseline --dataset docvqa validate
+.venv-gpu/bin/python -B -m baseline --dataset flickr30k validate
 ```
 
-Run one validation at a time. This command rechecks the local Parquet files, encodes 500
-pages and 500 queries in FP16, exits the encoder, then scores all 250,000 pairs on
-CUDA and CPU in separate processes. Both scorers use the same stored vectors and
-FP32 arithmetic. The CPU control reads memory-mapped host shards without GPU transfers.
-Rerun the command after interruption. Each committed shard holds up to eight items.
-A changed manifest, model configuration or corrupt shard stops reuse. Keep the old
-directory for diagnosis and move it aside before deliberately rebuilding.
+Each command verifies local source hashes, regenerates the manifests and resumes
+the FP16 CUDA encoder if needed. The encoder exits before separate CUDA and CPU
+scorers read the same vectors and compute FP32 scores. The CPU control never
+transfers vectors to the GPU. The two tracks have separate indexes.
 
-The comparison in `results/phase2/arxivqa/B0-comparison-*.json` identifies both run
-directories. Check `passed`, the GPU name, warnings and measured memory before scaling.
-Each directory contains `run.json`, `rankings.json` and `per_query.json`. The encoder
-reports and shard indexes live in `artifacts/phase2/arxivqa/full-cuda/`. Encoding
-times include preprocessing, transfers and shard writes for items processed on that
-invocation. Search times cover one complete pass including input reads, transfers,
-scoring and top-ten selection. Reference checks are separate. These are initial
-timings with no warm-up or percentile estimates.
+- Rerun the same command after interruption. Each committed shard holds up to
+  eight document items or 64 Flickr30k items. An incompatible manifest, model
+  configuration or corrupt shard stops reuse. Preserve the old directory before
+  deliberately rebuilding. With complete shards, validation only repeats scoring.
+- In `artifacts/phase2/<dataset>/`, find the source files, dataset metadata,
+  corpus, queries and relevance judgments. In `full-cuda/`, find the encoder
+  reports and `pages/` and `queries/` stores. For Flickr30k these hold images and captions.
+- In `results/phase2/<dataset>/`, each `B0-comparison-*.json` identifies both run
+  directories. Each has `run.json`, `rankings.json` and `per_query.json`. Flickr30k
+  also has `reverse_rankings.json` and `per_image.json`. New runs preserve prior reports.
 
-### Reproduction and tests
+### Fresh checkout and tests
 
-On a fresh checkout, first provision a Phase 1 environment and cache the pinned
-document model using the instructions below. Install the single extra reader into
-an isolated project directory and fetch the three checksum-pinned files once.
-Allow at least 1 GiB free for ArxivQA plus about 154 MiB for PyArrow.
+First provision the Phase 1 GPU environment and cache both pinned models as below.
+Install the Parquet reader into its own project directory. Check `df -h .`,
+`free -h` and `nvidia-smi` before downloading. Budget 1 GiB free disk per split
+plus 154 MiB for PyArrow, 4 GiB available host RAM and 2 GiB free VRAM for
+sequential runs. See the [preflight estimates](IMPLEMENTATION_PLAN.md#initial-resource-estimate-before-dataset-download).
 
 ```bash
 .venv-gpu/bin/python -B -m pip install --only-binary=:all: --no-deps --target .cache/phase2-deps -r requirements-phase2.txt
-.venv-gpu/bin/python -B -m baseline prepare --download
-.venv-gpu/bin/python -B -m baseline validate --pilot
-.venv-gpu/bin/python -B -m unittest discover -s tests -v
+.venv-gpu/bin/python -B -m baseline --dataset arxivqa prepare --download
+.venv-gpu/bin/python -B -m baseline --dataset arxivqa validate --pilot
+.venv-gpu/bin/python -B -m baseline --dataset arxivqa validate
 ```
 
-Only `prepare --download` requests dataset files. For other commands the data and
-model must already be local. The pilot also runs with `.venv-cpu/bin/python`.
-It uses FP32 and a fixed 12-page, 12-query prefix in `pilot-cpu/` to test restart,
-ranking and metrics. It cannot supply full-split B0 results. Tests that use the
-real split or pilot skip when those local files are missing.
+After ArxivQA passes, repeat `prepare --download` and `validate` in order for each
+remaining split, replacing `arxivqa` with its dataset name. Only `prepare --download`
+fetches dataset files. The optional CPU pilot is specific to ArxivQA and uses a
+fixed 12-page, 12-query prefix in `pilot-cpu/`. It compares two block sizes in FP32.
+
+```bash
+OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 .venv-gpu/bin/python -B -m unittest discover -s tests -v
+```
+
+Tests also run with `.venv-cpu/bin/python`. They use CPU arithmetic and saved
+evidence. Tests for absent datasets, pilot outputs or paired runs skip until those
+files exist. All 33 tests ran on this workspace without skips in both environments.
 
 ### Scoring decisions
 
-- Keep the source's corpus IDs, query IDs and graded judgments. Use explicit
-  relevance pairs even where IDs happen to match. The full run never filters
-  candidates by relevance. ArxivQA supplies rendered images, so no PDF conversion
-  is needed for this benchmark.
-- Keep every row selected by the model's final scoring mask. Disk shards contain
-  variable-length matrices and offsets. Cache only the short query set and stream
-  eight pages at a time. For each query row, take the maximum across tiles of
-  256 page rows, masking padding with negative infinity. Then sum across query rows.
-- Break score ties by ascending numeric corpus ID. Retain ten hits per query,
-  sufficient for linear-gain nDCG@5, Recall@1/5 and MRR@10. Average over all queries.
-  Each scorer independently checks the first three full-split queries against every
-  page with unpadded FP64 MaxSim. The pilot checks every query. The comparison
-  requires identical ordered top tens, identical metrics and absolute score differences
-  at most 0.0001. Inspect any discrepancy before scaling.
+- Keep every candidate, original query ID and relevance judgment. ViDoRe supplies
+  rendered pages, so this benchmark requires no local PDF rendering.
+- Store only rows selected by ColModernVBERT’s final scoring mask. Keep the short
+  query matrices in memory and stream eight pages at a time. Compute maxima over
+  256-row tiles, mask padding with negative infinity and sum over valid query rows.
+- Store one pooled SigLIP vector per image or caption. Normalize in FP32 and
+  score 64 queries at a time against the current gallery. Check both directions.
+- Break ties by ascending numeric candidate ID. Compare ordered top tens and
+  aggregate metrics exactly. Maximum absolute score tolerances are 0.0001 for
+  MaxSim and 0.00001 for cosine. Independent FP64 checks cover every candidate
+  for the first three queries per direction and every pilot pair. The test suite
+  additionally checks both full Flickr30k rankings against NumPy FP64.
 
 ## Phase 1 · Local encoder feasibility
 

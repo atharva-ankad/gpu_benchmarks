@@ -8,9 +8,10 @@ import torch
 
 from scripts._probe import Run
 
-from .data import DATASET, REVISION, ROOT, write_json
-from .encode import MODEL, stores
-from .encode import REVISION as MODEL_REVISION
+from . import image
+from .catalog import SPLITS
+from .data import ROOT, write_json
+from .encode import stores
 from .search import evaluate_rankings, search
 
 
@@ -40,7 +41,8 @@ def check_reference(pages, queries, results, n):
 @torch.inference_mode()
 def evaluate(root, pilot, device, block, tokens, run_id=None):
     _, pages, questions, qrels = stores(root, pilot, "cpu" if pilot else "cuda")
-    run = Run(device, MODEL, MODEL_REVISION)
+    flickr = root.name == "flickr30k"
+    run = Run(device, pages.config["model"], pages.config["revision"])
     info = run.data
     for field in ("embeddings", "gpu_validated", "inference_dtype"):
         info.pop(field)
@@ -53,16 +55,16 @@ def evaluate(root, pilot, device, block, tokens, run_id=None):
             (line.split(":", 1)[1].strip() for line in f if line.startswith("model name")), cpu
         )
     info.update(
-        dataset=DATASET,
-        dataset_revision=REVISION,
+        dataset=SPLITS[root.name].repo,
+        dataset_revision=SPLITS[root.name].revision,
         split="test",
         scope=scope,
         cpu=cpu,
         block=block,
-        document_tile=tokens,
+        document_tile=None if flickr else tokens,
         top_k=10,
         scoring_dtype="float32",
-        query_batch=1,
+        query_batch=block if flickr else 1,
         seed=None,
         stored=pages.config,
         transfer="CPU to CUDA input blocks and CUDA to CPU block scores included"
@@ -72,12 +74,27 @@ def evaluate(root, pilot, device, block, tokens, run_id=None):
     try:
         run.prepare()
         torch.set_float32_matmul_precision("highest")
-        rankings = run.measure(
-            "search", lambda: search(pages, questions, device, block, tokens), warmup=False
-        )
-        info["stage"] = "reference"
-        info["reference"] = check_reference(pages, questions, rankings, 12 if pilot else 3)
-        per_query, aggregate = evaluate_rankings(rankings, qrels)
+        if flickr:
+            rankings = run.measure(
+                "search", lambda: image.search(pages, questions, device, block), warmup=False
+            )
+            reverse = run.measure(
+                "image_to_text", lambda: image.search(questions, pages, device, block), warmup=False
+            )
+            info["stage"] = "reference"
+            info["reference"] = image.check_reference(pages, questions, rankings)
+            info["reverse_reference"] = image.check_reference(questions, pages, reverse)
+            per_query, aggregate = image.metrics(rankings, qrels)
+            per_image, info["reverse_metrics"] = image.metrics(reverse, image.reverse_labels(qrels))
+            write_json(output / "reverse_rankings.json", reverse)
+            write_json(output / "per_image.json", per_image)
+        else:
+            rankings = run.measure(
+                "search", lambda: search(pages, questions, device, block, tokens), warmup=False
+            )
+            info["stage"] = "reference"
+            info["reference"] = check_reference(pages, questions, rankings, 12 if pilot else 3)
+            per_query, aggregate = evaluate_rankings(rankings, qrels)
         write_json(output / "rankings.json", rankings)
         write_json(output / "per_query.json", per_query)
         info.update(

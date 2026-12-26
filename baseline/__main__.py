@@ -7,6 +7,7 @@ import subprocess
 import sys
 import time
 
+from .catalog import SPLITS
 from .data import BASE, ROOT, prepare, write_json
 
 
@@ -15,7 +16,7 @@ def validate(root, pilot):
     from .compare import compare
 
     prepare(root)
-    cmd = [sys.executable, "-B", "-m", "baseline"]
+    cmd = [sys.executable, "-B", "-m", "baseline", "--dataset", root.name]
     flags = ["--pilot"] if pilot else []
     encoder = "cpu" if pilot else "cuda"
     subprocess.run(cmd + ["encode", "--device", encoder] + flags, check=True)
@@ -40,9 +41,10 @@ def validate(root, pilot):
 
 def main():
     parser = argparse.ArgumentParser(prog="python -m baseline", description=__doc__)
+    parser.add_argument("--dataset", choices=SPLITS, default="arxivqa")
     sub = parser.add_subparsers(dest="stage", required=True)
     sub.add_parser("prepare").add_argument("--download", action="store_true")
-    sub.add_parser("validate", help="full ArxivQA B0, CUDA and CPU controls").add_argument(
+    sub.add_parser("validate", help="full B0, CUDA and CPU controls").add_argument(
         "--pilot", action="store_true", help="diagnostic CPU prefix and block-size comparison"
     )
     for stage in ["encode", "score"]:
@@ -51,10 +53,16 @@ def main():
         cmd.add_argument("--device", choices=["cpu", "cuda"], required=True)
         if stage == "score":
             cmd.add_argument("--run-id", type=int, help=argparse.SUPPRESS)
-            cmd.add_argument("--block", type=int, default=8, help="pages per scoring block")
+            cmd.add_argument(
+                "--block",
+                type=int,
+                help="pages per MaxSim block (8) or queries per cosine block (64)",
+            )
             cmd.add_argument("--tokens", type=int, default=256, help="document tokens per tile")
     args = parser.parse_args()
-    root = BASE / "arxivqa"
+    root = BASE / args.dataset
+    if getattr(args, "pilot", False) and args.dataset != "arxivqa":
+        parser.error("The diagnostic pilot only applies to ArxivQA")
     sys.path.append(str(ROOT / ".cache/phase2-deps"))
     os.environ["HF_HUB_OFFLINE"] = "1"
     if args.stage == "validate":
@@ -70,6 +78,8 @@ def main():
     else:
         from .evaluate import evaluate
 
+        if args.block is None:
+            args.block = 64 if args.dataset == "flickr30k" else 8
         evaluate(root, args.pilot, args.device, args.block, args.tokens, args.run_id)
 
 

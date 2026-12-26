@@ -1,5 +1,6 @@
-"""Pinned ViDoRe v1 BEIR splits. Only fetch() may access the network."""
+"""Pinned test splits. Only fetch() may access the network."""
 
+import csv
 import hashlib
 import io
 import json
@@ -11,15 +12,10 @@ from pathlib import Path
 
 from PIL import Image
 
+from .catalog import ANNOTATIONS, SPLITS
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "artifacts/phase2"
-DATASET = "vidore/arxivqa_test_subsampled_beir"
-REVISION = "4abc1ddbb7247b6bb1447227923c0b9ebef5dd49"
-FILES = {
-    "corpus": (77165595, "0c6eb7c3cfea1170bf667baebe3483264bfdf161129919f4a48d61db7f00cfc5"),
-    "queries": (30417, "8b79de0faed1ab653aaad7171a9359c15ca680b02a328e7330d022accb00c618"),
-    "qrels": (6729, "4cad681f037ccf47fefc29c51f82316286f9a68902af53c9f28df6184dc6b09b"),
-}
 
 
 def digest(path):
@@ -38,16 +34,27 @@ def verify(path, spec):
         raise ValueError(f"Size or SHA-256 mismatch: {path}")
 
 
+def source_path(root, name):
+    return root / ("annotations.csv" if name == "annotations" else f"{name}.parquet")
+
+
 def fetch(root):
+    split = SPLITS[root.parent.name]
     root.mkdir(parents=True, exist_ok=True)
     if shutil.disk_usage(root).free < 2**30:
-        raise OSError("Allow at least 1 GiB free before fetching ArxivQA")
-    for name, spec in FILES.items():
-        path = root / f"{name}.parquet"
+        raise OSError("Allow at least 1 GiB free before fetching a split")
+    for name, spec in split.files.items():
+        path = source_path(root, name)
         if path.exists():
             verify(path, spec)
             continue
-        url = f"https://huggingface.co/datasets/{DATASET}/resolve/{REVISION}/{name}/test-00000-of-00001.parquet"
+        folder = "data" if root.parent.name == "flickr30k" else name
+        remote = (
+            ANNOTATIONS
+            if name == "annotations"
+            else f"{split.repo}/resolve/{split.revision}/{folder}/test-00000-of-00001.parquet"
+        )
+        url = f"https://huggingface.co/datasets/{remote}"
         tmp = path.with_suffix(".part")
         with urllib.request.urlopen(url, timeout=90) as response, tmp.open("wb") as f:
             shutil.copyfileobj(response, f, length=1024 * 1024)
@@ -89,14 +96,52 @@ def judgments(records, corpus, queries):
     return qrels
 
 
+def flickr_captions(source):
+    """The annotation CSV supplies original sentence IDs and a split cross-check."""
+    mapping = {}
+    with (source / "annotations.csv").open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            if row["split"] != "test":
+                continue
+            doc = row["filename"].removesuffix(".jpg")
+            ids = json.loads(row["sentids"])
+            texts = json.loads(row["raw"])
+            if doc in mapping or len(ids) != 5 or len(texts) != 5:
+                raise ValueError(f"Invalid Flickr30k annotations for {doc}")
+            mapping[doc] = (ids, texts)
+    return mapping
+
+
+def image_id(row):
+    if "corpus-id" in row:
+        return key(row["corpus-id"])
+    value = row["image_id"]
+    if not value.isdecimal():
+        raise ValueError("Invalid Flickr30k image ID")
+    return value
+
+
 def audit(source):
-    for name, spec in FILES.items():
-        verify(source / f"{name}.parquet", spec)
-    corpus, queries = {}, {}
+    split = SPLITS[source.parent.name]
+    for name, spec in split.files.items():
+        verify(source_path(source, name), spec)
+    flickr = source.parent.name == "flickr30k"
+    annotations = flickr_captions(source) if flickr else {}
+    corpus, queries, qrels = {}, {}, {}
     for pos, row in enumerate(rows(source, "corpus")):
-        doc = key(row["corpus-id"])
+        doc = image_id(row)
         if doc in corpus:
             raise ValueError(f"Duplicate corpus ID {doc}")
+        if flickr:
+            if doc not in annotations or annotations[doc][1] != row["captions"]:
+                raise ValueError(f"Flickr30k test split or caption mismatch: {doc}")
+            ids, captions = annotations.pop(doc)
+            for sentence, text in zip(ids, captions, strict=True):
+                q = key(sentence)
+                if q in queries or not text.strip():
+                    raise ValueError(f"Bad Flickr30k sentence: {q}")
+                queries[q] = text
+                qrels[q] = {doc: 1}
         raw = row["image"]["bytes"]
         with Image.open(io.BytesIO(raw)) as image:
             image.verify()
@@ -106,15 +151,18 @@ def audit(source):
                 path=row["image"]["path"],
                 sha256=hashlib.sha256(raw).hexdigest(),
             )
-    for row in rows(source, "queries"):
-        q, text = key(row["query-id"]), row["query"]
-        if q in queries or not text or not text.strip():
-            raise ValueError(f"Duplicate query ID or missing text: {q}")
-        queries[q] = text
-    qrels = judgments(rows(source, "qrels"), corpus, queries)
+    if annotations:
+        raise ValueError("Missing Flickr30k test images")
+    if not flickr:
+        for row in rows(source, "queries"):
+            q, text = key(row["query-id"]), row["query"]
+            if q in queries or not text or not text.strip():
+                raise ValueError(f"Duplicate query ID or missing text: {q}")
+            queries[q] = text
+        qrels = judgments(rows(source, "qrels"), corpus, queries)
     counts = [len(corpus), len(queries), sum(map(len, qrels.values()))]
-    if counts != [500, 500, 500]:
-        raise ValueError(f"Wrong ArxivQA split counts: {counts}")
+    if tuple(counts) != split.counts:
+        raise ValueError(f"Wrong {split.repo} split counts: {counts}")
     stats = dict(
         counts=counts,
         duplicate_image_bytes=len(corpus) - len({d["sha256"] for d in corpus.values()}),
@@ -122,10 +170,11 @@ def audit(source):
         unjudged_documents=len(corpus.keys() - {d for rel in qrels.values() for d in rel}),
     )
     return dict(
-        dataset=DATASET,
-        revision=REVISION,
+        dataset=split.repo,
+        revision=split.revision,
         split="test",
-        files=FILES,
+        files=split.files,
+        **({"annotation_source": ANNOTATIONS} if flickr else {}),
         stats=stats,
         corpus=corpus,
         queries=queries,
@@ -146,8 +195,9 @@ def prepare(root, download=False):
 
 
 def load_split(root, pilot=False):
+    split = SPLITS[root.name]
     meta = json.loads((root / "dataset.json").read_text())
-    if (meta["dataset"], meta["revision"], meta["split"]) != (DATASET, REVISION, "test"):
+    if (meta["dataset"], meta["revision"], meta["split"]) != (split.repo, split.revision, "test"):
         raise ValueError("Wrong source revision or split")
     mappings = []
     for name in ("corpus", "queries", "qrels"):
@@ -160,6 +210,8 @@ def load_split(root, pilot=False):
     ids = sorted(corpus, key=lambda k: corpus[k]["row"])
     qids = sorted(queries, key=int)
     if pilot:
+        if root.name != "arxivqa":
+            raise ValueError("The diagnostic pilot only applies to ArxivQA")
         ids, qids = ids[:12], qids[:12]
         if any(not qrels[q].keys() <= set(ids) for q in qids):
             raise ValueError("Pilot would drop judgments")
@@ -167,12 +219,16 @@ def load_split(root, pilot=False):
 
 
 def images(root, corpus, start):
-    verify(root / "source/corpus.parquet", FILES["corpus"])
+    verify(root / "source/corpus.parquet", SPLITS[root.name].files["corpus"])
     for i, (doc, row) in enumerate(zip(corpus, rows(root / "source", "corpus"), strict=False)):
         if i < start:
             continue
         raw = row["image"]["bytes"]
-        if key(row["corpus-id"]) != doc or hashlib.sha256(raw).hexdigest() != corpus[doc]["sha256"]:
+        if image_id(row) != doc or hashlib.sha256(raw).hexdigest() != corpus[doc]["sha256"]:
             raise ValueError("Image/manifest mismatch")
         with Image.open(io.BytesIO(raw)) as im:
-            yield doc, im.convert("RGB")
+            rgb = im.convert("RGB")
+        # Release the source pixels before model preprocessing of tall infographics.
+        im.close()
+        yield doc, rgb
+        del rgb
