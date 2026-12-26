@@ -1,0 +1,5 @@
+cap_bytes,choice,peak_bytes,value,precision,fixed_menu,vs_menu,oracle,regret
+10639360,merge-8,10639360,0.5493029042735798,infeasible,merge-8,0.0,merge-8,0.0
+11819008,merge-4,11819008,0.5759098835423313,infeasible,merge-4,0.0,merge-4,0.0
+14170112,merge-2,14170112,0.5977439994046139,infeasible,merge-2,0.0,merge-2,0.0
+18872320,fp16,18872320,0.60407526312718,fp16,fp16,0.0,int8,0.00011562416632682204

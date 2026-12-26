@@ -10,11 +10,11 @@
 - [x] Phase 2 — Uncompressed retrieval baseline.
 - [x] Phase 3 — Compression and incremental index.
 - [x] Phase 4 — Experiments E1–E5.
-- [ ] Phase 5 — Analysis.
+- [x] Phase 5 — Analysis and additional benchmark validation.
 - [ ] Phase 6 — Working application.
 - [ ] Phase 7 — Manuscript and artifact.
 
-Phase 2 passed on 26 December 2026. See the [measured results](PHASE2_RESULTS.md) and [reproduction commands](README.md#repeat-the-validation-offline). Phase 3 passed on 26 December 2026. See the [compression results](PHASE3_RESULTS.md) and [storage measurements](PHASE3_STORAGE.csv). Phase 4 passed on 26 December 2026. Review the [measurements](PHASE4_RESULTS.md) and [reproduction guide](experiments/README.md). Phase 5 awaits explicit approval. The project owner manages Git and GitHub.
+Phase 2 passed on 26 December 2026. See the [measured results](PHASE2_RESULTS.md) and [reproduction commands](README.md#repeat-the-validation-offline). Phase 3 passed on 26 December 2026. See the [compression results](PHASE3_RESULTS.md) and [storage measurements](PHASE3_STORAGE.csv). Phase 4 passed on 26 December 2026. Review the [measurements](PHASE4_RESULTS.md) and [reproduction guide](experiments/README.md). Phase 5 is complete and ready for [review](PHASE5_RESULTS.md). Phase 6 requires owner approval. The project owner manages Git and GitHub.
 
 ## Phase 1 — Validate models and hardware
 
@@ -140,7 +140,7 @@ E2 uses the real 1,500-page pool in ArxivQA, InfoVQA and DocVQA order plus a sep
 
 ### Phase 4 validation decision
 
-**Passed for the tested workloads.** See the [results and limitations](PHASE4_RESULTS.md) and [selected run IDs](phase4_results/runs.json). The first pilot exposed a wrapper defect, which was corrected before scaling. All 59 full-suite jobs completed. Capacity is bounded by the available real data and the stated payload budgets. E5 high-rate P95 response times were 2.02–2.30 seconds with one shared encoder. No sustained-rate or physical OOM threshold was established. Work stopped before Phase 5.
+**Passed for the tested workloads.** See the [results and limitations](PHASE4_RESULTS.md) and [selected run IDs](phase4_results/runs.json). The first pilot exposed a wrapper defect, which was corrected before scaling. All 59 full-suite jobs completed. Capacity is bounded by the available real data and the stated payload budgets. E5 high-rate P95 response times were 2.02–2.30 seconds with one shared encoder. No sustained-rate or physical OOM threshold was established. The owner subsequently approved analysis.
 
 ## Phase 5 — Analyze and refine the contribution
 
@@ -152,6 +152,24 @@ E2 uses the real 1,500-page pool in ArxivQA, InfoVQA and DocVQA order plus a sep
 
 **Deliverables:** final tables, graphs, limitations, revised research contribution.  
 **Gate:** conclusions are evidence-based, including unexpected and negative results.
+
+### Analysis protocol
+
+- [x] Verify original evidence. All 186 raw checksums passed. Record preservation hashes before analysis.
+- [x] Recomputed paired quality differences, exact frontiers and timing components. At high ingestion rates, 89–95% of the added mean response time was dispatch queue delay. File sizes, GPU allocation and host memory have separate accounting.
+- [x] Confirmed on the full ViDoRe v2 Economics Reports English test split with frozen methods. The preflight showed 20 GiB disk, 4.4 GiB available RAM and 3,793 MiB free VRAM. Allow 1 GiB disk, 4 GiB RAM and 2 GiB VRAM. Input files total 51.8 MiB. Keep all 452 IDs, including byte-identical pages and unjudged candidates.
+- [x] Evaluated a lookup rule using mean nDCG@5 of the three original document splits under file caps of 7%, 13%, 26%, 51%, 55% and 100% of the target B0. Measure bytes on the target corpus without using its labels. Break exact ties by smaller files. Compare with the highest feasible precision (FP16, INT8, binary) and the best feasible method in hindsight. Evaluate the selector before considering deployment.
+- [x] Checked device order with a counterbalanced 128-pair experiment. Recomputed all four validation metrics from rankings and labels. Tested a separate exploratory sweep over observed search-only CUDA allocation levels.
+- [x] Produced five figures in vector and raster formats, five [comparison tables](phase5_results/tables.pdf), [CSV exports](phase5_results/), [reproduction steps](analysis5/README.md) and a [contribution and limitations assessment](PHASE5_RESULTS.md).
+
+### Phase 5 review gate
+
+- All 15 methods completed on Economics Reports in run `1798289738316587823`. All 870 ordered top tens agreed across scoring paths. The interrupted earlier attempt remains separate. Quality matched on all 11 overlapping methods, while P95 varied.
+- INT8 lost 0.00016 mean nDCG@5 on the original splits. The new benchmark gave no clear advantage over FP16. Under high-rate ingestion 89–95% of added mean query time accrued before dispatch. Search-only memory reductions did not predict live peak memory.
+- The file selector matched the best observed score at four of six new-domain caps. A fixed menu reproduced every new-domain choice. Keep F11 as a diagnostic. No learned selector or application changes are justified here.
+- The original 3,756 tracked evidence and source files passed preservation checks. All 69 tests passed in each existing environment. The report identifies where the sample size, implementation or hardware limits interpretation.
+
+**Ready for owner review. Phase 6 has not started.**
 
 ## Phase 6 — Working local application
 

@@ -1,10 +1,18 @@
 # Precision vs. Structure
 
+## Phase 5
+
+**Analysis complete and ready for review.** The [findings](PHASE5_RESULTS.md) cover retrieval quality,
+storage, peak memory, latency, live indexing and the budget selector. The additional Economics Reports
+evaluation used 452 pages and 58 queries. See the [comparison tables](phase5_results/tables.pdf),
+[figures](phase5_results/figures/), [data](phase5_results/) and [reproduction guide](analysis5/README.md).
+Phase 6 awaits approval.
+
 ## Phase 4
 
 **E1–E5 complete on the RTX 2050.** See the [measurements and limits](PHASE4_RESULTS.md),
 [CSV files and figures](phase4_results/), [reproduction guide](experiments/README.md)
-and [implementation plan](IMPLEMENTATION_PLAN.md#phase-4-milestones). Phase 5 awaits review.
+and [implementation plan](IMPLEMENTATION_PLAN.md#phase-4-milestones).
 Raw event logs and the failed pilot remain under `results/phase4/`.
 
 ## Phase 3

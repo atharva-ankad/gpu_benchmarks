@@ -2,14 +2,16 @@
 
 **Project:** Precision vs. Structure — Embedding Compression for Memory-Constrained Local Multimodal Retrieval  
 **Author:** Atharva R. Ankad | Integrated M.Tech CSE (CDS), VIT Bhopal  
-**Version** 1.4 · 26 December 2026  
+**Version** 1.5 · 26 December 2026  
 **Companion** [Implementation plan](IMPLEMENTATION_PLAN.md)
 
 **Phase 2 validated.** Both encoders passed the RTX 2050 feasibility checks (F1). Exact retrieval (F4) passed on three ViDoRe v1 test splits and both Flickr30k directions. CPU and CUDA returned identical ordered top tens for all 7,445 queries. See the [measured baseline](PHASE2_RESULTS.md) and [validation sequence](IMPLEMENTATION_PLAN.md#validation-sequence). The owner approved Phase 3.
 
 **Phase 3 validated.** The [compression and insertion report](PHASE3_RESULTS.md) records measured savings for 46 searchable compressed indexes (F5) and live insertion checks with versioned snapshots (F6). These checks use rendered pages, images and captions. The owner approved Phase 4.
 
-**Phase 4 measured.** The [experiment report](PHASE4_RESULTS.md) covers E1–E5 and the reproducible benchmark harness (F7). The largest stable real pools were 1,500 pages and 1,000 images. The physical memory limit remains unknown. The live trials covered 128 to 133 pages. Phase 5 awaits approval.
+**Phase 4 measured.** The [experiment report](PHASE4_RESULTS.md) covers E1–E5 and the reproducible benchmark harness (F7). The largest stable real pools were 1,500 pages and 1,000 images. The physical memory limit remains unknown. The live trials covered 128 to 133 pages. The owner approved Phase 5.
+
+**Phase 5 analyzed.** The [research report](PHASE5_RESULTS.md) compares E1–E5 and validates the document trade-offs on ViDoRe v2 Economics Reports. The offline F11 assessment found that a fixed menu reproduced the held-out choices. Phase 6 awaits owner approval.
 
 ## 1. Problem
 
@@ -23,7 +25,7 @@ Build a fully local, working semantic search application and use the same retrie
 
 **Research question:** Under a fixed, measured memory budget, how do precision-based and structural embedding compression methods compare in retrieval quality, memory use, search latency and incremental ingestion performance, especially when ingestion and retrieval share a consumer GPU?
 
-**Proposed contribution:** A controlled, reproducible workload-level comparison using compact visual document retrieval, matched memory budgets, actual GPU memory measurements and concurrent retrieval plus incremental indexing. This is a benchmarking and systems study, not a claim of a novel compression algorithm. The novelty claim remains provisional pending full-text related-work validation.
+**Research contribution.** A controlled systems study comparing precision and structural compression from common visual embeddings. The study separates storage, resident and streamed memory, measures search and incremental ingestion on a shared consumer GPU, and identifies how waiting time changes practical recommendations. The [evidence and prior work](PHASE5_RESULTS.md#7-research-contribution-and-limits) support a benchmarking contribution. Algorithmic novelty and priority remain unestablished.
 
 ## 3. Hardware and constraints
 
