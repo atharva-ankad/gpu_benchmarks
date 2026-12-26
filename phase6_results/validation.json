@@ -1,0 +1,1303 @@
+{
+  "status": "passed",
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "torch": "2.9.1+cu126",
+  "cuda": "12.6",
+  "files": [
+    {
+      "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+      "name": "Orbital mission.pdf",
+      "original": "source.pdf",
+      "track": "document",
+      "pages": 2,
+      "added": 1798305370572600993,
+      "bytes": 9034,
+      "build_ms": {
+        "fp16": 4.676071003079414,
+        "int8": 4.272943999618292,
+        "binary": 4.406125001609325,
+        "random-2": 4.291135001927614,
+        "random-4": 4.957132000476122,
+        "random-8": 3.671815998852253,
+        "diverse-2": 23.61684999987483,
+        "diverse-4": 12.87372700124979,
+        "diverse-8": 11.36888400092721,
+        "pool-2": 5.017706997692585,
+        "pool-4": 5.241948001086712,
+        "pool-8": 4.842639002948999,
+        "merge-2": 10.626451000571251,
+        "merge-4": 10.55332200229168,
+        "merge-8": 10.321715001016855
+      },
+      "sizes": {
+        "fp16": 453218,
+        "int8": 233986,
+        "binary": 28898,
+        "random-2": 226916,
+        "random-4": 113763,
+        "random-8": 57442,
+        "diverse-2": 226917,
+        "diverse-4": 113764,
+        "diverse-8": 57443,
+        "pool-2": 226914,
+        "pool-4": 113761,
+        "pool-8": 57440,
+        "merge-2": 226915,
+        "merge-4": 113762,
+        "merge-8": 57441
+      },
+      "memory": {
+        "rss_bytes": 2361032704,
+        "process_peak_rss_bytes": 2528112640,
+        "allocated": 531315200,
+        "reserved": 981467136,
+        "peak": 897605632,
+        "total": 3976790016
+      },
+      "elapsed": 7676.223080001771
+    },
+    {
+      "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+      "name": "Solar energy.pdf",
+      "original": "source.pdf",
+      "track": "document",
+      "pages": 1,
+      "added": 1798305371443517511,
+      "bytes": 8170,
+      "build_ms": {
+        "fp16": 6.288495998829603,
+        "int8": 3.5857550017535686,
+        "binary": 2.8951219990849495,
+        "random-2": 4.168485000729561,
+        "random-4": 3.3397559970617294,
+        "random-8": 2.9139299988746643,
+        "diverse-2": 12.936038997024298,
+        "diverse-4": 9.247855000197887,
+        "diverse-8": 5.560405001044273,
+        "pool-2": 5.3673520013689995,
+        "pool-4": 3.2743240036070347,
+        "pool-8": 2.89707900211215,
+        "merge-2": 12.39504000172019,
+        "merge-4": 5.320725001394749,
+        "merge-8": 8.534526001662016
+      },
+      "sizes": {
+        "fp16": 226822,
+        "int8": 117206,
+        "binary": 14663,
+        "random-2": 113672,
+        "random-4": 57095,
+        "random-8": 28935,
+        "diverse-2": 113673,
+        "diverse-4": 57096,
+        "diverse-8": 28936,
+        "pool-2": 113670,
+        "pool-4": 57093,
+        "pool-8": 28933,
+        "merge-2": 113671,
+        "merge-4": 57094,
+        "merge-8": 28934
+      },
+      "memory": {
+        "rss_bytes": 2405150720,
+        "process_peak_rss_bytes": 2533023744,
+        "allocated": 531315200,
+        "reserved": 981467136,
+        "peak": 897605632,
+        "total": 3976790016
+      },
+      "elapsed": 869.0398069992661
+    },
+    {
+      "id": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+      "name": "Astronaut.png",
+      "original": "source.png",
+      "track": "image",
+      "pages": 1,
+      "added": 1798305373255838926,
+      "bytes": 791555,
+      "build_ms": {
+        "fp16": 3.111013002693653,
+        "int8": 2.488636001944542,
+        "binary": 2.407547000795603
+      },
+      "sizes": {
+        "fp16": 2046,
+        "int8": 1281,
+        "binary": 606
+      },
+      "memory": {
+        "rss_bytes": 2279657472,
+        "process_peak_rss_bytes": 3074088960,
+        "allocated": 430170624,
+        "reserved": 444596224,
+        "peak": 531315200,
+        "total": 3976790016
+      },
+      "elapsed": 1798.1554820016026
+    },
+    {
+      "id": "4f8b878fc2b653e230cf0a45530433a9aaf5cf5e71d0ede02a566e808137a597",
+      "name": "Tarantula Nebula.jpg",
+      "original": "source.jpg",
+      "track": "image",
+      "pages": 1,
+      "added": 1798305373590734978,
+      "bytes": 1952313,
+      "build_ms": {
+        "fp16": 2.603133000433445,
+        "int8": 2.2528130002319813,
+        "binary": 2.524514999240637
+      },
+      "sizes": {
+        "fp16": 2046,
+        "int8": 1281,
+        "binary": 606
+      },
+      "memory": {
+        "rss_bytes": 2394222592,
+        "process_peak_rss_bytes": 3074088960,
+        "allocated": 430170624,
+        "reserved": 444596224,
+        "peak": 434977280,
+        "total": 3976790016
+      },
+      "elapsed": 331.26426399871707
+    }
+  ],
+  "searches": [
+    {
+      "text": "When is the rocket launch scheduled?",
+      "tracks": {
+        "document": {
+          "load": 1484.0874669998884,
+          "encode": 29.376060999929905,
+          "variants": {
+            "fp16": {
+              "ms": 67.3038370013237,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.60761833190918
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 10.05594539642334
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 7.481618404388428
+                }
+              ]
+            }
+          },
+          "truncated": false
+        }
+      },
+      "ms": 1580.9516650028527,
+      "memory": {
+        "rss_bytes": 2547617792,
+        "process_peak_rss_bytes": 3683287040,
+        "allocated": 528955904,
+        "reserved": 536870912,
+        "peak": 530443776,
+        "total": 3976790016
+      }
+    },
+    {
+      "text": "When is the rocket launch scheduled?",
+      "tracks": {
+        "document": {
+          "load": 0.02182900160551071,
+          "encode": 13.39988400042057,
+          "variants": {
+            "int8": {
+              "ms": 7.00849299877882,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.607161521911621
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 10.062295913696289
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 7.480620384216309
+                }
+              ]
+            },
+            "fp16": {
+              "ms": 2.7617880031466484,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.60761833190918
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 10.05594539642334
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 7.481618404388428
+                }
+              ]
+            }
+          },
+          "truncated": false
+        }
+      },
+      "ms": 23.643387999385595,
+      "memory": {
+        "rss_bytes": 2547675136,
+        "process_peak_rss_bytes": 3683287040,
+        "allocated": 528955904,
+        "reserved": 536870912,
+        "peak": 530443776,
+        "total": 3976790016
+      }
+    },
+    {
+      "text": "When is the rocket launch scheduled?",
+      "tracks": {
+        "document": {
+          "load": 0.030052002519369125,
+          "encode": 13.739512998610735,
+          "variants": {
+            "binary": {
+              "ms": 4.7467099986970425,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 11.340973854064941
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 8.360750198364258
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 6.607093811035156
+                }
+              ]
+            },
+            "fp16": {
+              "ms": 2.6195269972085953,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.60761833190918
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 10.05594539642334
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 7.481618404388428
+                }
+              ]
+            }
+          },
+          "truncated": false
+        }
+      },
+      "ms": 21.459470000118017,
+      "memory": {
+        "rss_bytes": 2547929088,
+        "process_peak_rss_bytes": 3683287040,
+        "allocated": 528955904,
+        "reserved": 536870912,
+        "peak": 530443776,
+        "total": 3976790016
+      }
+    },
+    {
+      "text": "When is the rocket launch scheduled?",
+      "tracks": {
+        "document": {
+          "load": 0.0274059996008873,
+          "encode": 15.831985998898745,
+          "variants": {
+            "random-2": {
+              "ms": 5.011767998337746,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.3863525390625
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 9.203773498535156
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 6.7225341796875
+                }
+              ]
+            },
+            "fp16": {
+              "ms": 2.5240620002150536,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.60761833190918
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 10.05594539642334
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 7.481618404388428
+                }
+              ]
+            }
+          },
+          "truncated": false
+        }
+      },
+      "ms": 23.769732996821404,
+      "memory": {
+        "rss_bytes": 2547933184,
+        "process_peak_rss_bytes": 3683287040,
+        "allocated": 528955904,
+        "reserved": 538968064,
+        "peak": 530443776,
+        "total": 3976790016
+      }
+    },
+    {
+      "text": "When is the rocket launch scheduled?",
+      "tracks": {
+        "document": {
+          "load": 0.01491599902510643,
+          "encode": 16.80164000019431,
+          "variants": {
+            "random-4": {
+              "ms": 4.254533998668194,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 12.989786148071289
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 8.945770263671875
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 6.023807525634766
+                }
+              ]
+            },
+            "fp16": {
+              "ms": 2.5811179988086224,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.60761833190918
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 10.05594539642334
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 7.481618404388428
+                }
+              ]
+            }
+          },
+          "truncated": false
+        }
+      },
+      "ms": 23.920024000108242,
+      "memory": {
+        "rss_bytes": 2547933184,
+        "process_peak_rss_bytes": 3683287040,
+        "allocated": 528955904,
+        "reserved": 538968064,
+        "peak": 530443776,
+        "total": 3976790016
+      }
+    },
+    {
+      "text": "When is the rocket launch scheduled?",
+      "tracks": {
+        "document": {
+          "load": 0.015110999345779419,
+          "encode": 13.364692002534866,
+          "variants": {
+            "random-8": {
+              "ms": 2.0096260011196136,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 11.213787078857422
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 8.751266479492188
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 5.746055603027344
+                }
+              ]
+            },
+            "fp16": {
+              "ms": 2.762527000159025,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.60761833190918
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 10.05594539642334
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 7.481618404388428
+                }
+              ]
+            }
+          },
+          "truncated": false
+        }
+      },
+      "ms": 18.415456999093294,
+      "memory": {
+        "rss_bytes": 2547933184,
+        "process_peak_rss_bytes": 3683287040,
+        "allocated": 528955904,
+        "reserved": 538968064,
+        "peak": 530443776,
+        "total": 3976790016
+      }
+    },
+    {
+      "text": "When is the rocket launch scheduled?",
+      "tracks": {
+        "document": {
+          "load": 0.029321998357772827,
+          "encode": 17.590070001780987,
+          "variants": {
+            "diverse-2": {
+              "ms": 4.1144060008227825,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.578254699707031
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 9.868541717529297
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 7.465676307678223
+                }
+              ]
+            },
+            "fp16": {
+              "ms": 2.520616002380848,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.60761833190918
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 10.05594539642334
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 7.481618404388428
+                }
+              ]
+            }
+          },
+          "truncated": false
+        }
+      },
+      "ms": 24.658088997006416,
+      "memory": {
+        "rss_bytes": 2547937280,
+        "process_peak_rss_bytes": 3683287040,
+        "allocated": 528955904,
+        "reserved": 538968064,
+        "peak": 530443776,
+        "total": 3976790016
+      }
+    },
+    {
+      "text": "When is the rocket launch scheduled?",
+      "tracks": {
+        "document": {
+          "load": 0.01252099871635437,
+          "encode": 16.57233599945903,
+          "variants": {
+            "diverse-4": {
+              "ms": 2.5856920033693314,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.48042106628418
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 9.72262954711914
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 7.391663551330566
+                }
+              ]
+            },
+            "fp16": {
+              "ms": 2.6707740016281605,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.60761833190918
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 10.05594539642334
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 7.481618404388428
+                }
+              ]
+            }
+          },
+          "truncated": false
+        }
+      },
+      "ms": 22.096526999026537,
+      "memory": {
+        "rss_bytes": 2547941376,
+        "process_peak_rss_bytes": 3683287040,
+        "allocated": 528955904,
+        "reserved": 538968064,
+        "peak": 530443776,
+        "total": 3976790016
+      }
+    },
+    {
+      "text": "When is the rocket launch scheduled?",
+      "tracks": {
+        "document": {
+          "load": 0.018039997667074203,
+          "encode": 13.032053001224995,
+          "variants": {
+            "diverse-8": {
+              "ms": 2.25713200122118,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.244832992553711
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 9.003803253173828
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 6.752324104309082
+                }
+              ]
+            },
+            "fp16": {
+              "ms": 2.5570459999144077,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.60761833190918
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 10.05594539642334
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 7.481618404388428
+                }
+              ]
+            }
+          },
+          "truncated": false
+        }
+      },
+      "ms": 18.13078799843788,
+      "memory": {
+        "rss_bytes": 2547941376,
+        "process_peak_rss_bytes": 3683287040,
+        "allocated": 528955904,
+        "reserved": 538968064,
+        "peak": 530443776,
+        "total": 3976790016
+      }
+    },
+    {
+      "text": "When is the rocket launch scheduled?",
+      "tracks": {
+        "document": {
+          "load": 0.01563899964094162,
+          "encode": 17.4095540009439,
+          "variants": {
+            "pool-2": {
+              "ms": 4.87661299854517,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.182049751281738
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 9.268865585327148
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 6.633362293243408
+                }
+              ]
+            },
+            "fp16": {
+              "ms": 2.511472001671791,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.60761833190918
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 10.05594539642334
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 7.481618404388428
+                }
+              ]
+            }
+          },
+          "truncated": false
+        }
+      },
+      "ms": 25.07683500275016,
+      "memory": {
+        "rss_bytes": 2547945472,
+        "process_peak_rss_bytes": 3683287040,
+        "allocated": 528955904,
+        "reserved": 538968064,
+        "peak": 530443776,
+        "total": 3976790016
+      }
+    },
+    {
+      "text": "When is the rocket launch scheduled?",
+      "tracks": {
+        "document": {
+          "load": 0.014134000986814499,
+          "encode": 14.87177300080657,
+          "variants": {
+            "pool-4": {
+              "ms": 4.2823740020394325,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 12.507550239562988
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 8.5455322265625
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 5.753074645996094
+                }
+              ]
+            },
+            "fp16": {
+              "ms": 3.0888539999723434,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.60761833190918
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 10.05594539642334
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 7.481618404388428
+                }
+              ]
+            }
+          },
+          "truncated": false
+        }
+      },
+      "ms": 22.528076998889446,
+      "memory": {
+        "rss_bytes": 2547945472,
+        "process_peak_rss_bytes": 3683287040,
+        "allocated": 528955904,
+        "reserved": 538968064,
+        "peak": 530443776,
+        "total": 3976790016
+      }
+    },
+    {
+      "text": "When is the rocket launch scheduled?",
+      "tracks": {
+        "document": {
+          "load": 0.01617099717259407,
+          "encode": 13.137044001370668,
+          "variants": {
+            "pool-8": {
+              "ms": 3.185554999858141,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 11.102330207824707
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 8.213628768920898
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 5.069485664367676
+                }
+              ]
+            },
+            "fp16": {
+              "ms": 3.2447709999978542,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.60761833190918
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 10.05594539642334
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 7.481618404388428
+                }
+              ]
+            }
+          },
+          "truncated": false
+        }
+      },
+      "ms": 19.88051100075245,
+      "memory": {
+        "rss_bytes": 2547945472,
+        "process_peak_rss_bytes": 3683287040,
+        "allocated": 528955904,
+        "reserved": 538968064,
+        "peak": 530443776,
+        "total": 3976790016
+      }
+    },
+    {
+      "text": "When is the rocket launch scheduled?",
+      "tracks": {
+        "document": {
+          "load": 0.01650799810886383,
+          "encode": 16.824785999953747,
+          "variants": {
+            "merge-2": {
+              "ms": 3.4637289978563786,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.540032386779785
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 9.792194366455078
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 7.140113830566406
+                }
+              ]
+            },
+            "fp16": {
+              "ms": 3.1240609996020794,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.60761833190918
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 10.05594539642334
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 7.481618404388428
+                }
+              ]
+            }
+          },
+          "truncated": false
+        }
+      },
+      "ms": 23.754604998975992,
+      "memory": {
+        "rss_bytes": 2547945472,
+        "process_peak_rss_bytes": 3683287040,
+        "allocated": 528955904,
+        "reserved": 538968064,
+        "peak": 530443776,
+        "total": 3976790016
+      }
+    },
+    {
+      "text": "When is the rocket launch scheduled?",
+      "tracks": {
+        "document": {
+          "load": 0.01345900073647499,
+          "encode": 17.37219800055027,
+          "variants": {
+            "merge-4": {
+              "ms": 3.2371810004115105,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.124740600585938
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 9.019835472106934
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 6.241916179656982
+                }
+              ]
+            },
+            "fp16": {
+              "ms": 3.249210000038147,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.60761833190918
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 10.05594539642334
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 7.481618404388428
+                }
+              ]
+            }
+          },
+          "truncated": false
+        }
+      },
+      "ms": 24.15794300287962,
+      "memory": {
+        "rss_bytes": 2547953664,
+        "process_peak_rss_bytes": 3683287040,
+        "allocated": 528955904,
+        "reserved": 538968064,
+        "peak": 530443776,
+        "total": 3976790016
+      }
+    },
+    {
+      "text": "When is the rocket launch scheduled?",
+      "tracks": {
+        "document": {
+          "load": 0.015234000980854034,
+          "encode": 15.53328200057149,
+          "variants": {
+            "merge-8": {
+              "ms": 3.216421000659466,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 12.619963645935059
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 9.085131645202637
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 5.9456048011779785
+                }
+              ]
+            },
+            "fp16": {
+              "ms": 3.462508998811245,
+              "hits": [
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 2,
+                  "score": 13.60761833190918
+                },
+                {
+                  "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                  "page": 1,
+                  "score": 10.05594539642334
+                },
+                {
+                  "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                  "page": 1,
+                  "score": 7.481618404388428
+                }
+              ]
+            }
+          },
+          "truncated": false
+        }
+      },
+      "ms": 22.554901000112295,
+      "memory": {
+        "rss_bytes": 2547953664,
+        "process_peak_rss_bytes": 3683287040,
+        "allocated": 528955904,
+        "reserved": 538968064,
+        "peak": 530443776,
+        "total": 3976790016
+      }
+    },
+    {
+      "text": "an astronaut wearing a space suit",
+      "tracks": {
+        "image": {
+          "load": 1731.0940149985254,
+          "encode": 10.059412002563477,
+          "variants": {
+            "fp16": {
+              "ms": 6.121968001127243,
+              "hits": [
+                {
+                  "id": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+                  "page": 1,
+                  "score": 0.1037878543138504
+                },
+                {
+                  "id": "4f8b878fc2b653e230cf0a45530433a9aaf5cf5e71d0ede02a566e808137a597",
+                  "page": 1,
+                  "score": 0.03503710776567459
+                }
+              ]
+            }
+          },
+          "truncated": false
+        }
+      },
+      "ms": 1747.638258997351,
+      "memory": {
+        "rss_bytes": 1947738112,
+        "process_peak_rss_bytes": 3683287040,
+        "allocated": 430170624,
+        "reserved": 442499072,
+        "peak": 528955904,
+        "total": 3976790016
+      }
+    },
+    {
+      "text": "an astronaut wearing a space suit",
+      "tracks": {
+        "image": {
+          "load": 0.028468001633882523,
+          "encode": 5.5697729997336864,
+          "variants": {
+            "int8": {
+              "ms": 1.5480070002377033,
+              "hits": [
+                {
+                  "id": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+                  "page": 1,
+                  "score": 0.1033984050154686
+                },
+                {
+                  "id": "4f8b878fc2b653e230cf0a45530433a9aaf5cf5e71d0ede02a566e808137a597",
+                  "page": 1,
+                  "score": 0.036033745855093
+                }
+              ]
+            },
+            "fp16": {
+              "ms": 0.6405729986727238,
+              "hits": [
+                {
+                  "id": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+                  "page": 1,
+                  "score": 0.1037878543138504
+                },
+                {
+                  "id": "4f8b878fc2b653e230cf0a45530433a9aaf5cf5e71d0ede02a566e808137a597",
+                  "page": 1,
+                  "score": 0.03503710776567459
+                }
+              ]
+            }
+          },
+          "truncated": false
+        }
+      },
+      "ms": 8.219453997910023,
+      "memory": {
+        "rss_bytes": 1943040000,
+        "process_peak_rss_bytes": 3683287040,
+        "allocated": 430170624,
+        "reserved": 442499072,
+        "peak": 431350784,
+        "total": 3976790016
+      }
+    },
+    {
+      "text": "an astronaut wearing a space suit",
+      "tracks": {
+        "image": {
+          "load": 0.02120799943804741,
+          "encode": 4.790144998580217,
+          "variants": {
+            "binary": {
+              "ms": 1.2325550019741058,
+              "hits": [
+                {
+                  "id": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+                  "page": 1,
+                  "score": 0.11729063838720322
+                },
+                {
+                  "id": "4f8b878fc2b653e230cf0a45530433a9aaf5cf5e71d0ede02a566e808137a597",
+                  "page": 1,
+                  "score": 0.07922254502773285
+                }
+              ]
+            },
+            "fp16": {
+              "ms": 0.6255129985511303,
+              "hits": [
+                {
+                  "id": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+                  "page": 1,
+                  "score": 0.1037878543138504
+                },
+                {
+                  "id": "4f8b878fc2b653e230cf0a45530433a9aaf5cf5e71d0ede02a566e808137a597",
+                  "page": 1,
+                  "score": 0.03503710776567459
+                }
+              ]
+            }
+          },
+          "truncated": false
+        }
+      },
+      "ms": 7.041881997138262,
+      "memory": {
+        "rss_bytes": 1941815296,
+        "process_peak_rss_bytes": 3683287040,
+        "allocated": 430170624,
+        "reserved": 442499072,
+        "peak": 431350784,
+        "total": 3976790016
+      }
+    }
+  ],
+  "duplicate": "Already indexed as Astronaut.png.",
+  "allocation_error": "Insufficient memory. Released the model. Close other apps and try a smaller file.",
+  "recovery": {
+    "text": "a nebula in outer space",
+    "tracks": {
+      "image": {
+        "load": 588.9688699990511,
+        "encode": 8.942990001291037,
+        "variants": {
+          "int8": {
+            "ms": 0.9666560031473637,
+            "hits": [
+              {
+                "id": "4f8b878fc2b653e230cf0a45530433a9aaf5cf5e71d0ede02a566e808137a597",
+                "page": 1,
+                "score": 0.11705727130174637
+              },
+              {
+                "id": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+                "page": 1,
+                "score": 0.010786156170070171
+              }
+            ]
+          },
+          "fp16": {
+            "ms": 0.6236910000443459,
+            "hits": [
+              {
+                "id": "4f8b878fc2b653e230cf0a45530433a9aaf5cf5e71d0ede02a566e808137a597",
+                "page": 1,
+                "score": 0.11612409353256226
+              },
+              {
+                "id": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+                "page": 1,
+                "score": 0.010458843782544136
+              }
+            ]
+          }
+        },
+        "truncated": false
+      },
+      "document": {
+        "load": 1021.6748300008476,
+        "encode": 16.984308000653982,
+        "variants": {
+          "int8": {
+            "ms": 2.8097150027751923,
+            "hits": [
+              {
+                "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                "page": 1,
+                "score": 8.843099594116211
+              },
+              {
+                "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                "page": 1,
+                "score": 8.272456169128418
+              },
+              {
+                "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                "page": 2,
+                "score": 7.093147277832031
+              }
+            ]
+          },
+          "fp16": {
+            "ms": 2.576968003064394,
+            "hits": [
+              {
+                "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                "page": 1,
+                "score": 8.845268249511719
+              },
+              {
+                "id": "9f65365bad076d7ce19ac63481cec260d26d7d46c6a881f8671d6bae6d4ead24",
+                "page": 1,
+                "score": 8.277026176452637
+              },
+              {
+                "id": "3e11633d4c09c8ad3074b175270536866ecef5c66f65efb6c19e2ad21d1f889e",
+                "page": 2,
+                "score": 7.094040393829346
+              }
+            ]
+          }
+        },
+        "truncated": false
+      }
+    },
+    "ms": 1644.09475299716,
+    "memory": {
+      "rss_bytes": 1745588224,
+      "process_peak_rss_bytes": 3683287040,
+      "allocated": 528955904,
+      "reserved": 536870912,
+      "peak": 530437120,
+      "total": 3976790016
+    }
+  }
+}

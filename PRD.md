@@ -2,7 +2,7 @@
 
 **Project:** Precision vs. Structure — Embedding Compression for Memory-Constrained Local Multimodal Retrieval  
 **Author:** Atharva R. Ankad | Integrated M.Tech CSE (CDS), VIT Bhopal  
-**Version** 1.5 · 26 December 2026  
+**Version** 1.6 · 26 December 2026  
 **Companion** [Implementation plan](IMPLEMENTATION_PLAN.md)
 
 **Phase 2 validated.** Both encoders passed the RTX 2050 feasibility checks (F1). Exact retrieval (F4) passed on three ViDoRe v1 test splits and both Flickr30k directions. CPU and CUDA returned identical ordered top tens for all 7,445 queries. See the [measured baseline](PHASE2_RESULTS.md) and [validation sequence](IMPLEMENTATION_PLAN.md#validation-sequence). The owner approved Phase 3.
@@ -11,7 +11,9 @@
 
 **Phase 4 measured.** The [experiment report](PHASE4_RESULTS.md) covers E1–E5 and the reproducible benchmark harness (F7). The largest stable real pools were 1,500 pages and 1,000 images. The physical memory limit remains unknown. The live trials covered 128 to 133 pages. The owner approved Phase 5.
 
-**Phase 5 analyzed.** The [research report](PHASE5_RESULTS.md) compares E1–E5 and validates the document trade-offs on ViDoRe v2 Economics Reports. The offline F11 assessment found that a fixed menu reproduced the held-out choices. Phase 6 awaits owner approval.
+**Phase 5 analyzed.** The [research report](PHASE5_RESULTS.md) compares E1–E5 and validates the document trade-offs on ViDoRe v2 Economics Reports. The offline F11 assessment found that a fixed menu reproduced the held-out choices. The owner approved Phase 6.
+
+**Phase 6 validated.** [Folio](folio/README.md) supports offline PDF and photo ingestion (F2–F3), incremental search, preview and comparison (F8). See the [RTX 2050 validation](PHASE6_RESULTS.md) for limits, measurements and failure recovery. Phase 7 awaits review.
 
 ## 1. Problem
 

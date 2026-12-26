@@ -1,12 +1,25 @@
 # Precision vs. Structure
 
+## Phase 6 · Folio
+
+**Local semantic search is ready for review.** From the project root run
+
+```bash
+.venv-app/bin/python -B -m folio
+```
+
+Open [Folio](http://127.0.0.1:8501) and select **Load samples** or **Add files**.
+The existing app environment uses the pinned GPU stack and cached models.
+See [installation, usage and testing](folio/README.md), [RTX acceptance results](PHASE6_RESULTS.md)
+and the [implementation plan](IMPLEMENTATION_PLAN.md#phase-6-review-gate). Phase 7 awaits approval.
+
 ## Phase 5
 
 **Analysis complete and ready for review.** The [findings](PHASE5_RESULTS.md) cover retrieval quality,
 storage, peak memory, latency, live indexing and the budget selector. The additional Economics Reports
 evaluation used 452 pages and 58 queries. See the [comparison tables](phase5_results/tables.pdf),
 [figures](phase5_results/figures/), [data](phase5_results/) and [reproduction guide](analysis5/README.md).
-Phase 6 awaits approval.
+Phase 5 was approved.
 
 ## Phase 4
 

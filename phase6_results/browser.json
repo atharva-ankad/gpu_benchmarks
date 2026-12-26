@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "device": "RTX 2050",
+  "initial": "Indexed 4 files \u00b7 5 searchable items \u00b7 11.20 s",
+  "comparison": "Search breakdown\n\n\u201cWhen is the rocket launch scheduled?\u201d \u00b7 2.81 s total\n\nTrack\tMethod\tModel switch\tEncode\tScan\nDocuments\tINT8\t1.72 s\t18.27 ms\t90.24 ms\nDocuments\tFP16\tShared\tShared\t7.98 ms\nImages\tINT8\t947.57 ms\t20.14 ms\t3.12 ms\nImages\tFP16\tShared\tShared\t1.30 ms\n\nPeak CUDA allocation during the last search \u00b7 505.87 MiB. Timing includes model changes, query encoding and every requested scan. The FP16 comparison runs second using the same query vector. A single request is sensitive to cache and load.",
+  "increment": "Indexed 2 files \u00b7 6 searchable items \u00b7 9.33 s\nastronaut.png \u00b7 Already indexed as Astronaut.png.",
+  "new_hit": "#1\ntables.pdf\nPage 5 \u00b7 MaxSim\n12.5579",
+  "errors": [],
+  "external_requests": []
+}

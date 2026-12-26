@@ -11,10 +11,10 @@
 - [x] Phase 3 — Compression and incremental index.
 - [x] Phase 4 — Experiments E1–E5.
 - [x] Phase 5 — Analysis and additional benchmark validation.
-- [ ] Phase 6 — Working application.
+- [x] Phase 6 — Working application.
 - [ ] Phase 7 — Manuscript and artifact.
 
-Phase 2 passed on 26 December 2026. See the [measured results](PHASE2_RESULTS.md) and [reproduction commands](README.md#repeat-the-validation-offline). Phase 3 passed on 26 December 2026. See the [compression results](PHASE3_RESULTS.md) and [storage measurements](PHASE3_STORAGE.csv). Phase 4 passed on 26 December 2026. Review the [measurements](PHASE4_RESULTS.md) and [reproduction guide](experiments/README.md). Phase 5 is complete and ready for [review](PHASE5_RESULTS.md). Phase 6 requires owner approval. The project owner manages Git and GitHub.
+Phase 2 passed on 26 December 2026. See the [measured results](PHASE2_RESULTS.md) and [reproduction commands](README.md#repeat-the-validation-offline). Phase 3 passed on 26 December 2026. See the [compression results](PHASE3_RESULTS.md) and [storage measurements](PHASE3_STORAGE.csv). Phase 4 passed on 26 December 2026. Review the [measurements](PHASE4_RESULTS.md) and [reproduction guide](experiments/README.md). Phase 5 was [approved](PHASE5_RESULTS.md). Phase 6 passed [validation](PHASE6_RESULTS.md). Phase 7 requires owner approval. The project owner manages Git and GitHub.
 
 ## Phase 1 — Validate models and hardware
 
@@ -169,7 +169,7 @@ E2 uses the real 1,500-page pool in ArxivQA, InfoVQA and DocVQA order plus a sep
 - The file selector matched the best observed score at four of six new-domain caps. A fixed menu reproduced every new-domain choice. Keep F11 as a diagnostic. No learned selector or application changes are justified here.
 - The original 3,756 tracked evidence and source files passed preservation checks. All 69 tests passed in each existing environment. The report identifies where the sample size, implementation or hardware limits interpretation.
 
-**Ready for owner review. Phase 6 has not started.**
+**Approved by the owner.**
 
 ## Phase 6 — Working local application
 
@@ -180,6 +180,15 @@ E2 uses the real 1,500-page pool in ArxivQA, InfoVQA and DocVQA order plus a sep
 
 **Deliverable:** small Gradio or Streamlit demo using the benchmarked code; no separate rewrite.  
 **Gate:** the demo is functional on the target hardware and clearly distinguishes measured metrics from estimates.
+
+### Phase 6 review gate
+
+- [x] **6A · Persistent ingestion.** Added bounded PDF rendering, still image decoding, content-based IDs, per-file atomic publication, duplicate checks and local previews. Staged imports recover without modifying committed files.
+- [x] **6B · Retrieval.** Reused LiveEncoder, the Phase 3 segment format, codecs and exact blocked scorer. INT8 is the default. All 15 document and three image methods are available. FP16 comparison reuses the same query and candidate IDs.
+- [x] **6C · Interface.** Built [Folio](folio/README.md) with Streamlit and a local responsive component. Search, Library and Performance expose rankings, saved paths, previews, measured bytes, comparison savings, timing, RSS and CUDA allocation. The default library is separate from all benchmark stores.
+- [x] **6D · Validation.** The [GPU and browser checks](PHASE6_RESULTS.md) passed on the RTX 2050. Tested offline operation, model switching, live PDF and image uploads, incremental search after reload, duplicate rejection, restart and recovery after an allocation failure. All seven app tests and 69 prior tests passed. Verified all 5,494 pre-existing research files in the preservation inventory.
+
+**Ready for owner review.** Keeping all representations costs additional disk space. GPU work is serialized for the local demo. Phase 7 requires explicit approval.
 
 ## Phase 7 — Manuscript and artifact
 
@@ -229,7 +238,7 @@ precision-vs-structure/
 ├── tests/
 ├── artifacts/            # local manifests, embedding shards; ignored in Git
 ├── results/              # raw runs, plots, environment metadata
-├── app/                  # created only after the research pipeline works
+├── folio/                # local Streamlit application and checks
 └── paper/                # bibliography, outline, manuscript
 ```
 
