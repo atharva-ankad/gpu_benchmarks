@@ -1,0 +1,41 @@
+# Python environments and generated files
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+.aws/
+.codex/
+.idea/
+.vscode/
+.DS_Store
+
+# Model downloads, datasets and local inputs
+.cache/
+/models/
+/checkpoints/
+/data/
+/datasets/
+/private/
+*.safetensors
+*.pt
+*.pth
+
+# Generated embeddings, indexes and machine-specific run reports
+/artifacts/
+/embeddings/
+/indices/
+/results/
+*.log
