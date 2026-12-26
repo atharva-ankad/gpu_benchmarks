@@ -14,7 +14,7 @@
 - [ ] Phase 6 — Working application.
 - [ ] Phase 7 — Manuscript and artifact.
 
-Phase 2 is next and has not started. The project owner will initialize Git and create the GitHub repository separately.
+Phase 2 is in progress. The project owner manages Git and GitHub. Phase 3 requires a validated Phase 2 and explicit owner approval.
 
 ## Phase 1 — Validate models and hardware
 
@@ -31,6 +31,27 @@ The [feasibility report](README.md) summarizes the measurements and reproduction
 ## Phase 2 — Build the uncompressed retrieval baseline
 
 **Objective:** Establish valid, reproducible retrieval before experimenting with compression.
+
+### Validation sequence
+
+- [x] **2A — Freeze inputs and budget.** Pinned the official ViDoRe v1 ArxivQA BEIR test split. All three SHA-256 checks passed. Found 500 unique page IDs, 500 unique query IDs and 500 judgments, with no duplicate image bytes, repeated query texts or unjudged pages.
+- [x] **2B — Encode and resume.** The document encoder streamed one page at a time and stored valid vectors in uncompressed NumPy shards. Tests covered interruption, restart, incompatible IDs, invalid rows and corrupt payloads.
+- [x] **2C — Retrieve and evaluate.** Tested exact blocked MaxSim against an independent exhaustive scorer, including masks, negative scores, ties and multiple positives. The pilot saved rankings, per-query metrics, timings and memory.
+- [ ] **2D — Validate ArxivQA.** The CPU pilot passed. The full FP16 run is underway on the host RTX 2050. The first 120 pages passed checksum, dimension and vector checks. Verify the [reports and acceptance checks](README.md#scoring-decisions) before proceeding.
+- [ ] **2E — Extend document coverage.** After 2D, budget and validate InfoVQA and DocVQA separately, retaining all negatives and official relevance judgments.
+- [ ] **2F — Validate the image track.** Use a separate SigLIP index and documented Flickr30k test split. Check normalized scores, caption mappings and CPU control. Review both tracks before closing Phase 2.
+
+### Initial resource estimate (before dataset download)
+
+[ArxivQA test](https://huggingface.co/datasets/vidore/arxivqa_test_subsampled_beir/tree/4abc1ddbb7247b6bb1447227923c0b9ebef5dd49) has 500 pages, 500 queries and 500 judgments. The three Parquet files total 77,202,741 bytes (73.6 MiB). At the Phase 1 sample lengths, 500 × (1,149 + 21) × 128 × 2 bytes gives 142.8 MiB of FP16 payload. Allow 1 GiB free for input, variable lengths, manifests, checkpoints and rankings, excluding the existing model cache. The host showed 22 GiB free disk and 3.1 GiB available RAM. Plan for roughly 3 GiB host RAM and 1.5–2 GiB VRAM with one image at a time, based on the Phase 1 peaks of 2,338 MiB RSS and 1,164 MiB NVML process usage. These are estimates. Measure actual sizes and peaks before scaling.
+
+### ArxivQA pilot evidence
+
+The CPU FP32 integration run used the first 12 corpus rows and first 12 numeric query IDs independently. All judgments for those queries were present. It evaluated 144 pairs. The two block configurations (8 pages × 256 tokens and 3 × 127) produced identical top tens and scores. The largest difference from the unpadded FP64 reference was 0.00000506 or less. Encoding took 182.64 s for pages and 1.11 s for queries, with peak process RSS of 2,211 MiB. The FP32 payload contained 10,874 page vectors and 419 query vectors. This reduced candidate pool serves only as an integration test. No full-split quality or CUDA performance claim follows from it.
+
+All 22 tests passed under both Python environments on CPU, including all 144 pilot scores against an independent FP64 reference and a separate scikit-learn check of nDCG@5. A second validation reused the shard files byte for byte. The initial sandbox CUDA attempt failed before inference. The host retry started with 22 GiB free disk, 3.6 GiB available RAM and 3,793 MiB free GPU memory.
+
+### Deliverable checklist
 
 1. Select ViDoRe v1 subsets; create corpus and query/qrels manifests from official splits. Inspect duplicates and image/page IDs.
 2. Implement disk-backed streaming document embedding with checkpoints.

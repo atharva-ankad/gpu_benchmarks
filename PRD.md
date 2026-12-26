@@ -5,7 +5,7 @@
 **Version** 1.1 · 26 December 2026  
 **Companion** [Implementation plan](IMPLEMENTATION_PLAN.md)
 
-**Phase 1 complete.** Both encoders passed the hardware feasibility checks on the RTX 2050. This satisfies F1. Requirements F2–F11 remain open. Phase 2 has not started.
+**Phase 2 in progress.** Both encoders passed the Phase 1 hardware checks on the RTX 2050 (F1). The ArxivQA document pipeline passed a bounded CPU integration test. Full retrieval validation remains open. See the [validation sequence](IMPLEMENTATION_PLAN.md#validation-sequence) for the current scope.
 
 ## 1. Problem
 

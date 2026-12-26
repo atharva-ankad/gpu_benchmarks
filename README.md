@@ -1,4 +1,73 @@
-# Phase 1 · Local encoder feasibility
+# Precision vs. Structure
+
+## Phase 2 · ArxivQA exact retrieval
+
+**CPU pilot passed. Full B0 validation pending.** The first document dataset is
+the official [ViDoRe v1 ArxivQA BEIR test split](https://huggingface.co/datasets/vidore/arxivqa_test_subsampled_beir).
+The [implementation plan](IMPLEMENTATION_PLAN.md#validation-sequence) explains the sequence and resource estimates.
+The current workspace already has the inputs, model weights and packages.
+
+From the project directory in the RTX 2050 laptop terminal, run
+
+```bash
+.venv-gpu/bin/python -B -m baseline validate
+```
+
+Run one validation at a time. This command rechecks the local Parquet files, encodes 500
+pages and 500 queries in FP16, exits the encoder, then scores all 250,000 pairs on
+CUDA and CPU in separate processes. Both scorers use the same stored vectors and
+FP32 arithmetic. The CPU control reads memory-mapped host shards without GPU transfers.
+Rerun the command after interruption. Each committed shard holds up to eight items.
+A changed manifest, model configuration or corrupt shard stops reuse. Keep the old
+directory for diagnosis and move it aside before deliberately rebuilding.
+
+The comparison in `results/phase2/arxivqa/B0-comparison-*.json` identifies both run
+directories. Check `passed`, the GPU name, warnings and measured memory before scaling.
+Each directory contains `run.json`, `rankings.json` and `per_query.json`. The encoder
+reports and shard indexes live in `artifacts/phase2/arxivqa/full-cuda/`. Encoding
+times include preprocessing, transfers and shard writes for items processed on that
+invocation. Search times cover one complete pass including input reads, transfers,
+scoring and top-ten selection. Reference checks are separate. These are initial
+timings with no warm-up or percentile estimates.
+
+### Reproduction and tests
+
+On a fresh checkout, first provision a Phase 1 environment and cache the pinned
+document model using the instructions below. Install the single extra reader into
+an isolated project directory and fetch the three checksum-pinned files once.
+Allow at least 1 GiB free for ArxivQA plus about 154 MiB for PyArrow.
+
+```bash
+.venv-gpu/bin/python -B -m pip install --only-binary=:all: --no-deps --target .cache/phase2-deps -r requirements-phase2.txt
+.venv-gpu/bin/python -B -m baseline prepare --download
+.venv-gpu/bin/python -B -m baseline validate --pilot
+.venv-gpu/bin/python -B -m unittest discover -s tests -v
+```
+
+Only `prepare --download` requests dataset files. For other commands the data and
+model must already be local. The pilot also runs with `.venv-cpu/bin/python`.
+It uses FP32 and a fixed 12-page, 12-query prefix in `pilot-cpu/` to test restart,
+ranking and metrics. It cannot supply full-split B0 results. Tests that use the
+real split or pilot skip when those local files are missing.
+
+### Scoring decisions
+
+- Keep the source's corpus IDs, query IDs and graded judgments. Use explicit
+  relevance pairs even where IDs happen to match. The full run never filters
+  candidates by relevance. ArxivQA supplies rendered images, so no PDF conversion
+  is needed for this benchmark.
+- Keep every row selected by the model's final scoring mask. Disk shards contain
+  variable-length matrices and offsets. Cache only the short query set and stream
+  eight pages at a time. For each query row, take the maximum across tiles of
+  256 page rows, masking padding with negative infinity. Then sum across query rows.
+- Break score ties by ascending numeric corpus ID. Retain ten hits per query,
+  sufficient for linear-gain nDCG@5, Recall@1/5 and MRR@10. Average over all queries.
+  Each scorer independently checks the first three full-split queries against every
+  page with unpadded FP64 MaxSim. The pilot checks every query. The comparison
+  requires identical ordered top tens, identical metrics and absolute score differences
+  at most 0.0001. Inspect any discrepancy before scaling.
+
+## Phase 1 · Local encoder feasibility
 
 **Phase 1 passed on the RTX 2050 on 26 December 2026.** Both laptop-terminal
 runs used FP16 inference in separate processes with Python 3.12.3, PyTorch
