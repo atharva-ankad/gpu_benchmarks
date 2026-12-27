@@ -2,7 +2,7 @@
 
 **Project:** Precision vs. Structure — Embedding Compression for Memory-Constrained Local Multimodal Retrieval  
 **Author:** Atharva R. Ankad | Integrated M.Tech CSE (CDS), VIT Bhopal  
-**Version** 1.6 · 26 December 2026  
+**Version** 1.7 · 27 December 2026  
 **Companion** [Implementation plan](IMPLEMENTATION_PLAN.md)
 
 **Phase 2 validated.** Both encoders passed the RTX 2050 feasibility checks (F1). Exact retrieval (F4) passed on three ViDoRe v1 test splits and both Flickr30k directions. CPU and CUDA returned identical ordered top tens for all 7,445 queries. See the [measured baseline](PHASE2_RESULTS.md) and [validation sequence](IMPLEMENTATION_PLAN.md#validation-sequence). The owner approved Phase 3.
@@ -13,7 +13,9 @@
 
 **Phase 5 analyzed.** The [research report](PHASE5_RESULTS.md) compares E1–E5 and validates the document trade-offs on ViDoRe v2 Economics Reports. The offline F11 assessment found that a fixed menu reproduced the held-out choices. The owner approved Phase 6.
 
-**Phase 6 validated.** [Folio](folio/README.md) supports offline PDF and photo ingestion (F2–F3), incremental search, preview and comparison (F8). See the [RTX 2050 validation](PHASE6_RESULTS.md) for limits, measurements and failure recovery. Phase 7 awaits review.
+**Phase 6 validated.** [Folio](folio/README.md) supports offline PDF and photo ingestion (F2–F3), incremental search, preview and comparison (F8). See the [RTX 2050 validation](PHASE6_RESULTS.md) for limits, measurements and failure recovery.
+
+**Phase 7A reviewed the literature.** The [assessment](PHASE7A_REVIEW.md) is ready for owner review. Manuscript work awaits approval.
 
 ## 1. Problem
 
@@ -201,17 +203,22 @@ Report actual bytes, including scales, offsets, padding and metadata. Compare me
 4. Updated related work and a manuscript prepared for submission.
 5. Code/artifact link or archive, subject to dataset and model licenses.
 
-## 11. Key literature anchors (verified records from preliminary review)
+## 11. Key literature anchors
+
+Use the [Phase 7A matrix](phase7a/matrix.csv) for version-specific findings and the [comparison table](phase7a/comparison.csv) for what the measured study adds.
 
 - ModernVBERT (ICML 2026): https://proceedings.mlr.press/v306/teiletche26a.html
 - Light-ColPali (ACL Findings 2025): https://aclanthology.org/2025.findings-acl.1003/
 - DocPruner (preprint): https://arxiv.org/abs/2509.23883
-- HPC-ColPali (preprint): https://arxiv.org/abs/2506.21601
+- [HPC-ColPali](https://doi.org/10.5220/0013732500004000) (KDIR 2025). See S01 for conflicting storage arithmetic.
 - Multi-Vector Index Compression in Any Modality (SIGIR 2026): https://arxiv.org/abs/2602.21202
 - Prune-then-Merge (ACL Findings 2026): https://aclanthology.org/2026.findings-acl.1247/
 - Structural Anchor Pruning (EMNLP 2026): https://aclanthology.org/2026.emnlp-main.216/
 - FLASH-MAXSIM (EMNLP Industry 2026): https://aclanthology.org/2026.emnlp-industry.51/
-- As We May Search: https://arxiv.org/abs/2606.29652
-- Query-adaptive representation (23 December 2026 preprint): https://arxiv.org/abs/2612.39255
+- [As We May Search](https://doi.org/10.1145/3805713.3820402) (ICTIR 2026)
+- Query-adaptive representation (24 December 2026 revision): https://arxiv.org/abs/2612.39255
+- [VISTA](https://aclanthology.org/2026.emnlp-main.2135/) (EMNLP 2026)
+- [PULSAR](https://aclanthology.org/2026.emnlp-industry.39/) (EMNLP Industry 2026)
+- [StreamRAG](https://doi.org/10.1109/CCGRID64434.2025.00065) (CCGrid 2025)
 
-These references establish existing compression and scoring research, not proof of our novelty. Check original full papers and citation chains before writing definitive gap statements.
+The review supports a bounded comparison of storage, execution memory and live contention. Priority and algorithmic novelty remain unestablished.

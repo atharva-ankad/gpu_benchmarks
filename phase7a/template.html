@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Precision vs. Structure | Phase 7A literature review</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f44;--teal:#00675f;--line:#c7d8d7;--soft:#506472}
+body{margin:0;background:#e7eeed;color:var(--ink);font:11.5pt/1.42 "Liberation Sans",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,footer,.tag,.labels{color:var(--teal);font-size:9pt;text-transform:uppercase;font-weight:bold;letter-spacing:.08em}
+header{padding-bottom:3mm;border-bottom:2px solid var(--teal);margin-bottom:6mm}
+span{float:right}footer{margin-top:auto;padding-top:3mm;border-top:1px solid var(--line);color:var(--soft);font-size:8.5pt}
+section{background:white;display:flex;flex-direction:column;width:210mm;max-width:100%;min-height:296mm;padding:13mm 15mm 10mm;margin:6mm auto;scroll-margin:19mm}
+main{padding-bottom:4mm}
+h1,h3{font-family:"Liberation Serif",Georgia,serif;margin:0;line-height:1.08}
+h1{font-size:25pt;letter-spacing:-.025em;margin-bottom:5mm}
+h1+p{font-size:13.1pt;line-height:1.38;padding:4mm 5mm;border-left:3px solid var(--teal);background:#eef7f4}
+#p6{font-size:11pt;line-height:1.36}#p6 h2{margin-top:3.3mm}h2{font-size:13.5pt;color:var(--teal);line-height:1.17;margin:5mm 0 2mm}
+p,ul{margin:0 0 2.6mm}ul{padding-left:5mm}li{margin-bottom:2mm}
+a{color:var(--teal);text-decoration:underline;text-underline-offset:2px;text-decoration-color:#8db8b1}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:10.8pt}
+th,td{padding:1.65mm 2.3mm;border-bottom:1px solid var(--line)}th{background:var(--ink);color:#fff}
+tr:nth-child(odd){background:#f2f6f6}td:first-child,th:first-child{text-align:left}
+.columns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm}
+.labels{padding:2mm 3mm;background:var(--ink);color:#fff}
+.contrast{padding:3mm 3mm;border-bottom:1px solid var(--line);font-size:10.3pt;line-height:1.28}
+.contrast h3{display:inline;font-size:13.2pt;margin-right:2mm}.contrast p{margin:1.6mm 0 0}
+.contrast small a{font:bold 8.5pt "Liberation Sans",sans-serif;margin-right:1mm}
+.matrix main{display:flex;flex-direction:column;justify-content:space-evenly;flex:1}
+article{font-size:10.65pt;line-height:1.32;scroll-margin:21mm}
+article+article{border-top:1px solid var(--line);padding-top:4mm;margin-top:4mm}
+.tag b{background:var(--teal);color:white;padding:1mm 2mm;margin-right:2mm;letter-spacing:.03em}
+.tag span,.who,small{color:var(--soft)}.tag{font-size:8.4pt}
+article h3{font-size:14.8pt;margin:2.4mm 0 1.2mm}
+.who{font-weight:bold;font-size:9.6pt;margin-bottom:1.8mm}
+article p{margin:1.5mm 0}.note{padding:1.5mm 2.5mm;background:#eff6f4}.note strong{color:var(--teal)}
+small{font-size:9pt;display:inline;line-height:1.25}article small{display:block}small a{margin-right:2mm}
+nav{position:sticky;top:0;background:var(--ink);color:white;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:12px;font-size:10pt;z-index:2}
+nav a{color:white}input,select,button{font:inherit;padding:7px;border-radius:4px;border:0}button{cursor:pointer}
+@media screen{.filtered .matrix,.filtered section{min-height:0}.filtered .brief,.filtered .compare,.skip{display:none}article:target{outline:2px solid var(--teal);outline-offset:5px}}
+@media screen and (max-width:760px){section{padding:5mm;min-height:0}header span,footer span{float:none;display:block}.columns{display:block}.labels{display:none}.columns p:before{font-weight:bold;color:var(--teal)}.columns p:nth-child(1):before{content:"Prior work · "}.columns p:nth-child(2):before{content:"Our study · "}.columns p:nth-child(3):before{content:"Limit · "}table{font-size:8.7pt}td,th{padding:1mm}nav{position:static}.brief{font-size:11pt}}
+@page{size:A4;margin:0}
+@media print{body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}nav{display:none}section{margin:0;height:296.8mm;break-after:page}section:last-of-type{break-after:auto}a.local{color:inherit;text-decoration:none}}
+</style>
+<nav><strong>7A</strong><a href="#p1">Assessment</a><a href="#p7">Comparison</a><a href="#p9">Matrix</a>
+<input type="search" id="q" aria-label="Search the matrix" placeholder="Search the matrix">
+<select id="scope" aria-label="Filter by subject"><option value="">All subjects</option><option>Model</option><option>Index</option><option>Systems</option><option>Scoring</option><option>Benchmark</option><option>Context</option></select>
+<output aria-live="polite">51 studies</output><button type="button">Reset</button></nav>
+<!--pages-->
+<script>
+const q=document.querySelector('#q'),scope=document.querySelector('#scope');
+function filter(){
+ const term=q.value.toLowerCase().trim();
+ document.body.classList.toggle('filtered',!!(term||scope.value));
+ let count=0;
+ for(const a of document.querySelectorAll('article')){
+  const show=a.textContent.toLowerCase().includes(term)&&(!scope.value||scope.value===a.dataset.scope);
+  a.classList.toggle('skip',!show); if(show)count++;
+ }
+ for(const p of document.querySelectorAll('.matrix'))p.classList.toggle('skip',!p.querySelector('article:not(.skip)'));
+ document.querySelector('output').textContent=count+' of 51';
+ window.scrollTo(0,0);
+}
+function reset(){q.value=scope.value='';filter()}
+q.oninput=scope.onchange=filter;
+document.querySelectorAll('nav a,button').forEach(a=>a.onclick=reset);
+</script></html>

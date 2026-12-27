@@ -1,7 +1,7 @@
 # Implementation Plan — Precision vs. Structure
 
 **Companion** [Product and research requirements](PRD.md)  
-**Last updated** 26 December 2026
+**Last updated** 27 December 2026
 
 ## Current progress
 
@@ -12,9 +12,10 @@
 - [x] Phase 4 — Experiments E1–E5.
 - [x] Phase 5 — Analysis and additional benchmark validation.
 - [x] Phase 6 — Working application.
-- [ ] Phase 7 — Manuscript and artifact.
+- [x] Phase 7A — Literature review and research gap assessment, awaiting owner review.
+- [ ] Phase 7B — Manuscript and artifact, pending approval.
 
-Phase 2 passed on 26 December 2026. See the [measured results](PHASE2_RESULTS.md) and [reproduction commands](README.md#repeat-the-validation-offline). Phase 3 passed on 26 December 2026. See the [compression results](PHASE3_RESULTS.md) and [storage measurements](PHASE3_STORAGE.csv). Phase 4 passed on 26 December 2026. Review the [measurements](PHASE4_RESULTS.md) and [reproduction guide](experiments/README.md). Phase 5 was [approved](PHASE5_RESULTS.md). Phase 6 passed [validation](PHASE6_RESULTS.md). Phase 7 requires owner approval. The project owner manages Git and GitHub.
+Phase 2 passed on 26 December 2026. See the [measured results](PHASE2_RESULTS.md) and [reproduction commands](README.md#repeat-the-validation-offline). Phase 3 passed on 26 December 2026. See the [compression results](PHASE3_RESULTS.md) and [storage measurements](PHASE3_STORAGE.csv). Phase 4 passed on 26 December 2026. Review the [measurements](PHASE4_RESULTS.md) and [reproduction guide](experiments/README.md). Phase 5 was [approved](PHASE5_RESULTS.md). Phase 6 passed [validation](PHASE6_RESULTS.md). [Phase 7A](PHASE7A_REVIEW.md) is ready for review. Drafting requires separate owner approval. The project owner manages Git and GitHub.
 
 ## Phase 1 — Validate models and hardware
 
@@ -188,14 +189,23 @@ E2 uses the real 1,500-page pool in ArxivQA, InfoVQA and DocVQA order plus a sep
 - [x] **6C · Interface.** Built [Folio](folio/README.md) with Streamlit and a local responsive component. Search, Library and Performance expose rankings, saved paths, previews, measured bytes, comparison savings, timing, RSS and CUDA allocation. The default library is separate from all benchmark stores.
 - [x] **6D · Validation.** The [GPU and browser checks](PHASE6_RESULTS.md) passed on the RTX 2050. Tested offline operation, model switching, live PDF and image uploads, incremental search after reload, duplicate rejection, restart and recovery after an allocation failure. All seven app tests and 69 prior tests passed. Verified all 5,494 pre-existing research files in the preservation inventory.
 
-**Ready for owner review.** Keeping all representations costs additional disk space. GPU work is serialized for the local demo. Phase 7 requires explicit approval.
+**Ready for owner review.** Keeping all representations costs additional disk space. GPU work is serialized for the local demo. Only the literature review was authorized for Phase 7A.
 
 ## Phase 7 — Manuscript and artifact
 
-Begin the introduction, methods, and related work during Phases 1–3 instead of waiting for all results. Finalize only after Phase 5.
+### Phase 7A — Literature review and research gap validation
 
-- Update the literature matrix around compression, efficient late interaction, local-first retrieval and streaming indexes.
-- Verify claims in original sources; distinguish peer-reviewed papers from preprints.
+- [x] Matched the 20 original summaries to source PDFs and preserved [source checksums](phase7a/source_manifest.csv).
+- [x] Reviewed publication records and technical claims, classified model and embedding compression separately and added 31 sources. See the [matrix](phase7a/matrix.csv) and [comparison](phase7a/comparison.csv).
+- [x] Assessed the defensible contribution and conditions for further testing in the [review](PHASE7A_REVIEW.md), [searchable edition](phase7a/review.html) and [print edition](output/pdf/Phase7A.pdf).
+
+**Review gate.** The strongest supported contribution is a measurement study across distinct resource constraints. E5 currently describes individual traces. Repeat independent, counterbalanced trials before making claims about typical tail latency. No further runs or manuscript work were undertaken. Await owner approval.
+
+### Phase 7B — Manuscript and artifact preparation
+
+Pending explicit approval following the Phase 7A review.
+
+- Recheck the literature cut-off and publication status before submission. Use the Phase 7A source locators and preserve the stated evidence limits.
 - Present research question, methodology, E1–E5, statistical/measurement controls, results and limitations.
 - Publish a reproducible artifact or provide a clean archive; include dependencies, configuration, data/model revisions and scripts.
 - Confirm acceptable publication evidence with faculty and choose a legitimate venue with verified Scopus coverage. No parallel submissions to different venues.

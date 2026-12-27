@@ -1,5 +1,11 @@
 # Precision vs. Structure
 
+## Phase 7A · Literature review
+
+[Research gap and experiment recommendations](PHASE7A_REVIEW.md) · [Searchable review](phase7a/review.html) · [Printable review](output/pdf/Phase7A.pdf) · [51-source matrix](phase7a/matrix.csv) · [Comparison table](phase7a/comparison.csv)
+
+The review is ready for approval. Open the HTML locally to filter studies by subject or search their text. Run `python3 phase7a/build.py` to refresh the HTML from the assessment and CSV files using Python 3.10 or later. No new benchmark or manuscript work has started.
+
 ## Phase 6 · Folio
 
 **Local semantic search is ready for review.** From the project root run
@@ -11,7 +17,7 @@
 Open [Folio](http://127.0.0.1:8501) and select **Load samples** or **Add files**.
 The existing app environment uses the pinned GPU stack and cached models.
 See [installation, usage and testing](folio/README.md), [RTX acceptance results](PHASE6_RESULTS.md)
-and the [implementation plan](IMPLEMENTATION_PLAN.md#phase-6-review-gate). Phase 7 awaits approval.
+and the [implementation plan](IMPLEMENTATION_PLAN.md#phase-6-review-gate).
 
 ## Phase 5
 
