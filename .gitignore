@@ -39,3 +39,6 @@ dist/
 /indices/
 /results/
 *.log
+
+# Private Phase 7A.1 device packages and local trial archives
+/transfer/

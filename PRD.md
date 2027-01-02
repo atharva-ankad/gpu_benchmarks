@@ -2,7 +2,7 @@
 
 **Project:** Precision vs. Structure — Embedding Compression for Memory-Constrained Local Multimodal Retrieval  
 **Author:** Atharva R. Ankad | Integrated M.Tech CSE (CDS), VIT Bhopal  
-**Version** 1.7 · 27 December 2026  
+**Version** 1.8 · 27 December 2026  
 **Companion** [Implementation plan](IMPLEMENTATION_PLAN.md)
 
 **Phase 2 validated.** Both encoders passed the RTX 2050 feasibility checks (F1). Exact retrieval (F4) passed on three ViDoRe v1 test splits and both Flickr30k directions. CPU and CUDA returned identical ordered top tens for all 7,445 queries. See the [measured baseline](PHASE2_RESULTS.md) and [validation sequence](IMPLEMENTATION_PLAN.md#validation-sequence). The owner approved Phase 3.
@@ -15,7 +15,9 @@
 
 **Phase 6 validated.** [Folio](folio/README.md) supports offline PDF and photo ingestion (F2–F3), incremental search, preview and comparison (F8). See the [RTX 2050 validation](PHASE6_RESULTS.md) for limits, measurements and failure recovery.
 
-**Phase 7A reviewed the literature.** The [assessment](PHASE7A_REVIEW.md) is ready for owner review. Manuscript work awaits approval.
+**Phase 7A reviewed the literature.** The [assessment](PHASE7A_REVIEW.md) was approved.
+
+**Phase 7A.1 adds cross-hardware validation.** Use the same frozen research inputs on the RTX 2050 under native Linux and the RTX 3050 and 4050 under WSL2. Verify E1 against the original ranked results. Repeat E2-E5, including common allocator budgets and independent runs of the live schedules. Preserve power, thermal and missing-monitoring context in the [portable protocol](hardware/README.md). The [RTX 2050 acceptance run](PHASE7A1_RESULTS.md) completed on AC. The two Windows laptops require external execution. Manuscript preparation awaits separate approval.
 
 ## 1. Problem
 

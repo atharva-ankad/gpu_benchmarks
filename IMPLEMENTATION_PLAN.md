@@ -1,7 +1,7 @@
 # Implementation Plan — Precision vs. Structure
 
 **Companion** [Product and research requirements](PRD.md)  
-**Last updated** 27 December 2026
+**Last updated** 2 January 2027
 
 ## Current progress
 
@@ -12,10 +12,11 @@
 - [x] Phase 4 — Experiments E1–E5.
 - [x] Phase 5 — Analysis and additional benchmark validation.
 - [x] Phase 6 — Working application.
-- [x] Phase 7A — Literature review and research gap assessment, awaiting owner review.
+- [x] Phase 7A — Literature review and research gap assessment, approved.
+- [x] Phase 7A.1 — [Combined analysis ready for review](cross_hardware/ANALYSIS.md). RTX 2050 and 3050 passed strictly. RTX 4050 remains secondary.
 - [ ] Phase 7B — Manuscript and artifact, pending approval.
 
-Phase 2 passed on 26 December 2026. See the [measured results](PHASE2_RESULTS.md) and [reproduction commands](README.md#repeat-the-validation-offline). Phase 3 passed on 26 December 2026. See the [compression results](PHASE3_RESULTS.md) and [storage measurements](PHASE3_STORAGE.csv). Phase 4 passed on 26 December 2026. Review the [measurements](PHASE4_RESULTS.md) and [reproduction guide](experiments/README.md). Phase 5 was [approved](PHASE5_RESULTS.md). Phase 6 passed [validation](PHASE6_RESULTS.md). [Phase 7A](PHASE7A_REVIEW.md) is ready for review. Drafting requires separate owner approval. The project owner manages Git and GitHub.
+Phase 2 passed on 26 December 2026. See the [measured results](PHASE2_RESULTS.md) and [reproduction commands](README.md#repeat-the-validation-offline). Phase 3 passed on 26 December 2026. See the [compression results](PHASE3_RESULTS.md) and [storage measurements](PHASE3_STORAGE.csv). Phase 4 passed on 26 December 2026. Review the [measurements](PHASE4_RESULTS.md) and [reproduction guide](experiments/README.md). Phase 5 was [approved](PHASE5_RESULTS.md). Phase 6 passed [validation](PHASE6_RESULTS.md). [Phase 7A](PHASE7A_REVIEW.md) was approved. Phase 7A.1 precedes the manuscript. Drafting requires separate owner approval. The project owner manages Git and GitHub.
 
 ## Phase 1 — Validate models and hardware
 
@@ -199,11 +200,28 @@ E2 uses the real 1,500-page pool in ArxivQA, InfoVQA and DocVQA order plus a sep
 - [x] Reviewed publication records and technical claims, classified model and embedding compression separately and added 31 sources. See the [matrix](phase7a/matrix.csv) and [comparison](phase7a/comparison.csv).
 - [x] Assessed the defensible contribution and conditions for further testing in the [review](PHASE7A_REVIEW.md), [searchable edition](phase7a/review.html) and [print edition](output/pdf/Phase7A.pdf).
 
-**Review gate.** The strongest supported contribution is a measurement study across distinct resource constraints. E5 currently describes individual traces. Repeat independent, counterbalanced trials before making claims about typical tail latency. No further runs or manuscript work were undertaken. Await owner approval.
+**Approved.** The strongest supported contribution is a measurement study across distinct resource constraints. The original E5 describes individual traces. Phase 7A.1 addresses replication before interpretation.
+
+### Phase 7A.1 — Cross-hardware experimental validation
+
+- [x] Freeze the Phase 4 inputs, models, workloads and query order. Prepare a private, allowlisted Linux package with a pinned setup and [Windows WSL2 instructions](hardware/README.md).
+- [x] Add bounded native GPU allocation probes, controlled allocator tests, power monitoring, four counterbalanced E5 blocks, low-rate ingestion-only controls and result validation.
+- [x] Validate the package on the RTX 2050 on AC. Preserve the [interrupted trial](hardware/PAUSED.md) outside the comparison.
+- [x] Verify the portable ZIP and run the archive checker. The [handoff](PHASE7A1_RESULTS.md) is ready for both Windows laptops.
+- [x] Revalidate the returned RTX 3050 WSL2 archive with the frozen checker.
+- [x] Audit the reported 4050 failed export separately. [Independent checks](PHASE7A1_AUDIT.md) reproduced one E1 near-tie inversion, no top-ten membership or metric changes, and recovered event-level results. Preserve the strict failure.
+- [x] Bind the returned RTX 4050 metadata to all 124 jobs, replay the frozen checks and recover [nine additional tables](PHASE7A1_AUDIT.md#returned-rtx-4050-metadata) without rerunning benchmarks. Only E1 job 004 failed strict ordering. No metric changes were found.
+- [x] Include RTX 4050 only as separately labelled secondary evidence under owner authorization. Keep the original validator and strict rejection unchanged.
+- [x] Compare E1–E5 by system, including the same-block FP16 contrasts, memory budgets, throughput, queueing and exploratory paired intervals. Record limitations and [research readiness](cross_hardware/ANALYSIS.md#4-research-readiness).
+- [x] Prepare [figures and tables](cross_hardware/Cross_hardware_figures.pdf), [CSV evidence and reproduction instructions](cross_hardware/README.md) and independent checks. Both Python environments passed 96 tests.
+
+**Local acceptance.** Session `20261227T074629027545Z` passed 124/124 jobs on AC, including all 33 reruns. All 39,675 E1 rankings matched. One controlled FP16 allocation failed at the 256 MiB budget. Four E5 blocks finished, and the maximum high-rate P95 for 25% merging was 1,903.2 ms. The original single-run two-second observation did not generalize to that format. A clean unzip reproduced every result table.
+
+**Gate.** The combined analysis is complete for owner review. The four E5 blocks per system support descriptive pilot comparisons only. No manuscript preparation without separate approval.
 
 ### Phase 7B — Manuscript and artifact preparation
 
-Pending explicit approval following the Phase 7A review.
+Pending explicit approval after Phase 7A.1.
 
 - Recheck the literature cut-off and publication status before submission. Use the Phase 7A source locators and preserve the stated evidence limits.
 - Present research question, methodology, E1–E5, statistical/measurement controls, results and limitations.

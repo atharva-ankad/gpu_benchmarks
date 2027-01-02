@@ -1,10 +1,14 @@
 # Precision vs. Structure
 
+## Phase 7A.1 · Cross-hardware validation
+
+The RTX 2050 ran all 124 jobs on AC. Copy the [transfer ZIP](transfer/Phase7A1.zip) and [SHA-256 file](transfer/Phase7A1.sha256) to each Windows laptop. See the [Windows and Linux instructions](hardware/README.md), the [protocol and RTX 2050 validation record](PHASE7A1_RESULTS.md) and the [implementation plan](IMPLEMENTATION_PLAN.md#phase-7a1--cross-hardware-experimental-validation). Private transfer packages and result ZIPs stay under `transfer/`. Manuscript work is on hold.
+
 ## Phase 7A · Literature review
 
 [Research gap and experiment recommendations](PHASE7A_REVIEW.md) · [Searchable review](phase7a/review.html) · [Printable review](output/pdf/Phase7A.pdf) · [51-source matrix](phase7a/matrix.csv) · [Comparison table](phase7a/comparison.csv)
 
-The review is ready for approval. Open the HTML locally to filter studies by subject or search their text. Run `python3 phase7a/build.py` to refresh the HTML from the assessment and CSV files using Python 3.10 or later. No new benchmark or manuscript work has started.
+The review was approved. Open the HTML locally to filter studies by subject or search their text. Run `python3 phase7a/build.py` to refresh the HTML from the assessment and CSV files using Python 3.10 or later.
 
 ## Phase 6 · Folio
 

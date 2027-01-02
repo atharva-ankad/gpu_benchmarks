@@ -78,7 +78,7 @@ def accuracy(info, cfg, d, rows):
 
 def memory(m):
     return {
-        k: m[k]
+        k: m.get(k) if k.startswith("nvml_") else m[k]
         for k in (
             "process_peak_rss_bytes",
             "rss_bytes",

@@ -53,7 +53,8 @@ def decode(path):
         return im.convert("RGB")
 
 
-def live(r, tmp, *, label, mode, initial, nq, nadd, q_ms, add_ms, name="arxivqa"):
+def live(r, tmp, *, label, mode, initial, nq, nadd, q_ms, add_ms, name="arxivqa",
+         load_arrivals=incoming):
     store, _, _, meta = source(name)
     db = make(tmp / "index", store, meta, label, islice(store.read(), initial))
     db.codec = Timed(db.codec)
@@ -65,7 +66,7 @@ def live(r, tmp, *, label, mode, initial, nq, nadd, q_ms, add_ms, name="arxivqa"
     r.data["initial_bytes"] = disk_bytes()
     corpus, texts, _ = load_split(BASE / name)
     queries = list(texts.items())[:nq]
-    files = incoming(name, initial, nadd, tmp)
+    files = load_arrivals(name, initial, nadd, tmp)
     allowed = list(corpus)[: initial + nadd]
     model = LiveEncoder(db.track)
     r.data.update(
